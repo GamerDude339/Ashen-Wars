@@ -6422,9 +6422,9 @@
           ctx.arc(bx, by, 14, 0, Math.PI * 2);
           ctx.fill();
           const fGrad = ctx.createRadialGradient(bx, by, 2, bx, by, 26 * flick);
-          fGrad.addColorStop(0, 'rgba(254, 240, 138, 0.9)');
-          fGrad.addColorStop(0.5, 'rgba(245, 158, 11, 0.35)');
-          fGrad.addColorStop(1, 'rgba(245, 158, 11, 0)');
+          fGrad.addColorStop(0, 'rgba(224, 242, 254, 0.95)');
+          fGrad.addColorStop(0.5, 'rgba(56, 189, 248, 0.42)');
+          fGrad.addColorStop(1, 'rgba(37, 99, 235, 0)');
           ctx.fillStyle = fGrad;
           ctx.beginPath();
           ctx.arc(bx, by, 26 * flick, 0, Math.PI * 2);
@@ -6632,9 +6632,9 @@
 
           const flick = 1 + Math.sin(timeSec * 8.5 + px) * 0.16;
           const tGlow = ctx.createRadialGradient(px, 104, 3, px, 104, 42 * flick);
-          tGlow.addColorStop(0, 'rgba(254, 240, 138, 0.85)');
-          tGlow.addColorStop(0.5, 'rgba(245, 158, 11, 0.32)');
-          tGlow.addColorStop(1, 'rgba(245, 158, 11, 0)');
+          tGlow.addColorStop(0, 'rgba(224, 242, 254, 0.92)');
+          tGlow.addColorStop(0.5, 'rgba(56, 189, 248, 0.4)');
+          tGlow.addColorStop(1, 'rgba(37, 99, 235, 0)');
           ctx.fillStyle = tGlow;
           ctx.beginPath();
           ctx.arc(px, 104, 42 * flick, 0, Math.PI * 2);
