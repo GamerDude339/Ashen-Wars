@@ -36,16 +36,17 @@
     }
 
     .gilded-panel {
-      background: linear-gradient(180deg, rgba(20, 17, 25, 0.92) 0%, rgba(11, 10, 15, 0.96) 100%);
-      border: 1px solid rgba(212, 175, 55, 0.28);
-      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.75), inset 0 1px 0 rgba(255, 236, 179, 0.12);
+      background: linear-gradient(180deg, rgba(16, 14, 20, 0.88) 0%, rgba(9, 8, 13, 0.94) 100%);
+      border: 1px solid rgba(212, 175, 55, 0.34);
+      box-shadow: 0 24px 70px rgba(0, 0, 0, 0.82), inset 0 1px 0 rgba(255, 236, 179, 0.16), inset 0 -1px 0 rgba(0, 0, 0, 0.65);
+      backdrop-filter: blur(8px);
       border-radius: 0.75rem;
     }
 
     .gilded-btn {
-      background: linear-gradient(180deg, rgba(64, 49, 24, 0.92) 0%, rgba(33, 25, 13, 0.96) 100%);
-      border: 1px solid rgba(235, 194, 82, 0.45);
-      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 240, 190, 0.22);
+      background: linear-gradient(180deg, rgba(72, 54, 26, 0.94) 0%, rgba(34, 25, 13, 0.98) 100%);
+      border: 1px solid rgba(235, 194, 82, 0.52);
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(255, 240, 190, 0.28), inset 0 -2px 4px rgba(0, 0, 0, 0.55);
       transition: transform 0.14s ease, border-color 0.14s ease, box-shadow 0.14s ease;
     }
 
@@ -65,42 +66,143 @@
   <canvas id="gameCanvas"></canvas>
 
   <!-- Hades-Inspired Opening Splash Screen -->
-  <div id="openingOverlay" class="fixed inset-0 z-40 flex flex-col justify-between p-6 sm:p-10 bg-gradient-to-t from-black/85 via-black/25 to-black/60 cursor-pointer select-none transition-opacity duration-500">
-    <!-- Top Studio / Chronicle Header -->
-    <div class="w-full max-w-6xl mx-auto flex items-center justify-between">
-      <div class="flex items-center gap-2.5">
-        <span class="inline-block w-2 h-2 rotate-45 bg-amber-400 shadow-[0_0_12px_rgba(251,191,36,0.9)]"></span>
-        <span class="text-[11px] sm:text-xs uppercase tracking-[0.38em] text-amber-200/80 font-semibold">
-          Shattered Crown Chronicles
+  <div id="openingOverlay" class="fixed inset-0 z-40 flex flex-col justify-between p-6 sm:p-10 bg-gradient-to-t from-black/80 via-transparent to-black/65 cursor-pointer select-none transition-opacity duration-500">
+    <!-- Top Studio / Chronicle Header & Top-Middle Title -->
+    <div class="w-full max-w-6xl mx-auto flex flex-col items-center">
+      <div class="w-full flex items-center justify-between">
+        <div class="flex items-center gap-2.5">
+          <span class="inline-block w-2 h-2 rotate-45 bg-amber-400 shadow-[0_0_12px_rgba(251,191,36,0.9)]"></span>
+          <span class="text-[11px] sm:text-xs uppercase tracking-[0.38em] text-amber-200/85 font-semibold drop-shadow-[0_2px_8px_rgba(0,0,0,0.9)]">
+            Shattered Crown Chronicles
+          </span>
+        </div>
+        <span class="text-[11px] uppercase tracking-[0.28em] text-stone-300/85 drop-shadow-[0_2px_8px_rgba(0,0,0,0.9)]">
+          Dark Fantasy Action RPG
         </span>
       </div>
-      <span class="text-[11px] uppercase tracking-[0.28em] text-stone-400/85">
-        Dark Fantasy Action RPG
-      </span>
-    </div>
 
-    <!-- Bottom-Left Key-Art Title & Prompt (Hades-style composition) -->
-    <div class="w-full max-w-6xl mx-auto pb-4 sm:pb-8 flex flex-col sm:flex-row sm:items-end justify-between gap-6">
-      <div class="max-w-xl">
-        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-950/65 border border-amber-400/35 text-[11px] uppercase tracking-[0.26em] text-amber-300 font-semibold mb-3">
+      <!-- Top-Middle Title -->
+      <div class="max-w-xl flex flex-col items-center text-center mt-4 sm:mt-6">
+        <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-stone-950/75 border border-amber-400/40 text-[11px] uppercase tracking-[0.28em] text-amber-300 font-semibold mb-2.5 shadow-[0_6px_20px_rgba(0,0,0,0.65)] backdrop-blur-sm">
           <span>I · Reign of Cinders</span>
         </div>
-        <h1 class="font-display text-5xl sm:text-7xl lg:text-8xl font-black tracking-[0.12em] leading-none text-transparent bg-clip-text bg-gradient-to-b from-amber-50 via-amber-200 to-amber-500 drop-shadow-[0_8px_32px_rgba(245,158,11,0.42)]">
+        <h1 class="font-display text-4xl sm:text-5xl lg:text-6xl font-black tracking-[0.14em] leading-none text-transparent bg-clip-text bg-gradient-to-b from-amber-50 via-amber-200 to-amber-600 drop-shadow-[0_10px_28px_rgba(0,0,0,0.95)]">
           ASHEN WARS
         </h1>
-        <p class="mt-3 text-xs sm:text-sm text-stone-300/90 leading-relaxed max-w-md">
+        <p class="mt-2.5 text-xs sm:text-sm text-stone-200/95 leading-relaxed max-w-md drop-shadow-[0_2px_10px_rgba(0,0,0,0.95)]">
           Rise from the cinders of High Bastion Keep, carve through thirty weathered realms, and defy the Shattered Crown.
         </p>
       </div>
+    </div>
 
-      <div class="flex flex-col items-start sm:items-end gap-2">
-        <button id="enterTitleBtn" type="button" class="gilded-btn px-7 py-3.5 rounded-xl font-display text-sm sm:text-base font-bold tracking-[0.22em] uppercase text-amber-100 cursor-pointer animate-pulse">
-          Press Any Key or Click
-        </button>
-        <span class="text-[11px] uppercase tracking-[0.24em] text-amber-300/70">
-          Enter the Realm
+    <!-- Bottom-Center Enter Prompt -->
+    <div class="w-full max-w-6xl mx-auto pb-4 sm:pb-8 flex flex-col items-center text-center gap-1.5">
+      <button id="enterTitleBtn" type="button" class="gilded-btn px-7 py-3.5 rounded-xl font-display text-xs sm:text-sm font-bold tracking-[0.24em] uppercase text-amber-100 cursor-pointer">
+        Press Any Key or Click
+      </button>
+      <span class="text-[11px] uppercase tracking-[0.26em] text-amber-300/80 drop-shadow-[0_2px_8px_rgba(0,0,0,0.9)]">
+        Enter the Realm
+      </span>
+    </div>
+  </div>
+
+  <!-- Main Title Overlay -->
+  <div id="titleOverlay" class="fixed inset-0 z-30 hidden flex-col justify-between p-4 sm:p-8 bg-gradient-to-b from-black/30 via-black/20 to-black/75 overflow-y-auto">
+    <!-- Top Header Bar -->
+    <div class="w-full max-w-5xl mx-auto flex items-center justify-between gap-3">
+      <div class="flex items-center gap-2.5">
+        <span class="inline-block w-2.5 h-2.5 rotate-45 bg-amber-400 shadow-[0_0_12px_rgba(251,191,36,0.85)]"></span>
+        <span class="text-[11px] sm:text-xs uppercase tracking-[0.34em] text-amber-200/90 font-semibold drop-shadow-[0_2px_8px_rgba(0,0,0,0.9)]">
+          Shattered Crown Chronicles
         </span>
       </div>
+      <div class="flex items-center gap-2">
+        <button id="titleAudioBtn" type="button" class="px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-stone-950/85 hover:bg-stone-900 border border-amber-400/40 text-amber-200 shadow-lg backdrop-blur-sm cursor-pointer transition">
+          Soundtrack: On (M)
+        </button>
+        <button id="titleControlsBtn" type="button" class="px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-stone-950/85 hover:bg-stone-900 border border-amber-400/40 text-amber-200 shadow-lg backdrop-blur-sm cursor-pointer transition">
+          Controls Guide
+        </button>
+      </div>
+    </div>
+
+    <!-- Center Title Crest, Class Selection & Mode Launchers -->
+    <div class="w-full max-w-4xl mx-auto my-auto py-4 flex flex-col items-center text-center">
+      <!-- Realistic Forged Crown & Crossed Blades Emblem -->
+      <div class="mb-3 flex items-center justify-center">
+        <svg class="w-20 h-20 sm:w-24 sm:h-24 drop-shadow-[0_12px_28px_rgba(0,0,0,0.85)]" viewBox="0 0 96 96" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="steelBlade" x1="20" y1="20" x2="76" y2="76" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#f8fafc"/>
+              <stop offset="45%" stop-color="#94a3b8"/>
+              <stop offset="55%" stop-color="#e2e8f0"/>
+              <stop offset="100%" stop-color="#475569"/>
+            </linearGradient>
+            <linearGradient id="forgedGold" x1="24" y1="24" x2="72" y2="62" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#fef3c7"/>
+              <stop offset="45%" stop-color="#f59e0b"/>
+              <stop offset="100%" stop-color="#92400e"/>
+            </linearGradient>
+            <radialGradient id="emblemHalo" cx="48" cy="48" r="44" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="rgba(245, 158, 11, 0.28)"/>
+              <stop offset="70%" stop-color="rgba(120, 53, 15, 0.08)"/>
+              <stop offset="100%" stop-color="rgba(0, 0, 0, 0)"/>
+            </radialGradient>
+          </defs>
+          <circle cx="48" cy="48" r="44" fill="url(#emblemHalo)"/>
+          <circle cx="48" cy="48" r="41" stroke="url(#forgedGold)" stroke-opacity="0.5" stroke-width="1.5"/>
+          <circle cx="48" cy="48" r="36" stroke="rgba(226, 232, 240, 0.22)" stroke-width="1" stroke-dasharray="3 3"/>
+          <!-- Crossed Steel Blades -->
+          <path d="M24 72L72 24" stroke="url(#steelBlade)" stroke-width="3.6" stroke-linecap="round"/>
+          <path d="M72 72L24 24" stroke="url(#steelBlade)" stroke-width="3.6" stroke-linecap="round"/>
+          <!-- Crossguards & Pommels -->
+          <path d="M21 65L31 75M75 65L65 75" stroke="url(#forgedGold)" stroke-width="3.2" stroke-linecap="round"/>
+          <circle cx="20" cy="76" r="2.6" fill="#fbbf24"/>
+          <circle cx="76" cy="76" r="2.6" fill="#fbbf24"/>
+          <!-- Forged Royal Crown -->
+          <path d="M26 54L32 33L41 44L48 25L55 44L64 33L70 54H26Z" fill="url(#forgedGold)" fill-opacity="0.34" stroke="url(#forgedGold)" stroke-width="2.2" stroke-linejoin="round"/>
+          <rect x="26" y="56" width="44" height="5" rx="2" fill="url(#forgedGold)"/>
+          <circle cx="48" cy="58.5" r="1.8" fill="#ef4444"/>
+          <circle cx="35" cy="58.5" r="1.3" fill="#fef3c7"/>
+          <circle cx="61" cy="58.5" r="1.3" fill="#fef3c7"/>
+        </svg>
+      </div>
+
+      <h1 class="font-display text-5xl sm:text-7xl font-black tracking-[0.15em] text-transparent bg-clip-text bg-gradient-to-b from-amber-50 via-amber-200 to-amber-600 drop-shadow-[0_10px_28px_rgba(0,0,0,0.92)]">
+        ASHEN WARS
+      </h1>
+
+      <div class="mt-2.5 flex items-center gap-3 w-full max-w-md">
+        <div class="h-px flex-1 bg-gradient-to-r from-transparent via-amber-400/60 to-amber-200/90"></div>
+        <span class="font-display text-[11px] sm:text-xs uppercase tracking-[0.32em] text-amber-200/95 drop-shadow-[0_2px_6px_rgba(0,0,0,0.9)]">Realm of Cinders &amp; Steel</span>
+        <div class="h-px flex-1 bg-gradient-to-l from-transparent via-amber-400/60 to-amber-200/90"></div>
+      </div>
+
+      <p class="mt-3 text-xs sm:text-sm text-stone-200/95 leading-relaxed max-w-xl drop-shadow-[0_2px_8px_rgba(0,0,0,0.9)]">
+        Traverse weathered realms, recover the lost prince for King Alistair I and Queen Evelyn, and reach the end of the Shattered Crown.
+      </p>
+
+      <!-- Class & Mode Panel -->
+      <div class="w-full gilded-panel p-5 sm:p-6 mt-5 text-left">
+        <div id="modeLaunchGrid" class="grid grid-cols-1 gap-4">
+          <button id="startStoryBtn" type="button" class="gilded-btn rounded-xl p-4 text-left cursor-pointer group">
+            <div class="flex items-center justify-between">
+              <span class="text-[11px] uppercase tracking-[0.22em] text-amber-300/95 font-semibold">Campaign</span>
+              <span class="text-xs text-amber-300/80 group-hover:translate-x-1 transition-transform">&rarr;</span>
+            </div>
+            <div class="font-display text-xl font-bold text-amber-50 mt-1">Main Storyline</div>
+            <p class="text-xs text-stone-300/90 mt-1.5 leading-relaxed">
+              Seek the king and queen’s lost son across the realms, press onward to the end, and trigger the Loop to complete the tale.
+            </p>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Bottom Footer Prompt -->
+    <div class="w-full max-w-5xl mx-auto flex flex-wrap items-center justify-between gap-2 text-[11px] text-stone-300/90 border-t border-amber-400/20 pt-3 drop-shadow-[0_2px_6px_rgba(0,0,0,0.9)]">
+      <span>WASD / Arrows to Move &bull; Left/Right Click or J/K to Strike &bull; Space to Dodge &bull; E to Interact</span>
+      <span class="font-display tracking-widest text-amber-300/85 uppercase">Press Start to Enter</span>
     </div>
   </div>
 
@@ -153,7 +255,7 @@
 
       <!-- Class & Mode Panel -->
       <div class="w-full gilded-panel p-5 sm:p-6 mt-5 text-left">
-        <div id="modeLaunchGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <div id="modeLaunchGrid" class="grid grid-cols-1 gap-4">
           <button id="startStoryBtn" type="button" class="gilded-btn rounded-xl p-4 text-left cursor-pointer group">
             <div class="flex items-center justify-between">
               <span class="text-[11px] uppercase tracking-[0.22em] text-amber-300/95 font-semibold">Campaign</span>
@@ -162,17 +264,6 @@
             <div class="font-display text-xl font-bold text-amber-50 mt-1">Main Storyline</div>
             <p class="text-xs text-stone-300/90 mt-1.5 leading-relaxed">
               Seek the king and queen’s lost son across the realms, press onward to the end, and trigger the Loop to complete the tale.
-            </p>
-          </button>
-
-          <button id="startFreeRoamBtn" type="button" class="gilded-btn rounded-xl p-4 text-left cursor-pointer group">
-            <div class="flex items-center justify-between">
-              <span class="text-[11px] uppercase tracking-[0.22em] text-sky-300/95 font-semibold">Open Realms</span>
-              <span class="text-xs text-sky-300/80 group-hover:translate-x-1 transition-transform">&rarr;</span>
-            </div>
-            <div class="font-display text-xl font-bold text-amber-50 mt-1">Free Roam</div>
-            <p class="text-xs text-stone-300/90 mt-1.5 leading-relaxed">
-              Roam freely across an open expanse, test your combat prowess, and customize your warrior.
             </p>
           </button>
         </div>
@@ -197,7 +288,7 @@
             <span id="modeBadge" class="text-[10px] uppercase tracking-widest px-2 py-0.5 rounded bg-amber-500/15 text-amber-300 border border-amber-400/25">Story</span>
           </div>
         </div>
-        <div class="mt-2.5 space-y-2">
+        <div id="hudCombatMeters" class="mt-2.5 space-y-2">
           <div>
             <div class="flex justify-between text-[11px] text-rose-200/90 mb-0.5">
               <span>Vitality</span>
@@ -217,12 +308,12 @@
             </div>
           </div>
         </div>
-        <div class="mt-2.5 flex items-center justify-between text-xs text-stone-300 border-t border-stone-800 pt-2">
+        <div class="mt-2.5 flex flex-wrap items-center justify-between gap-x-3 gap-y-1 text-xs text-stone-300 border-t border-stone-800 pt-2">
           <span>Ash: <strong id="ashCount" class="text-amber-300">0</strong></span>
-          <span>Health Potion: <strong id="flaskCount" class="text-rose-300">4</strong></span>
-          <span>Weapon: <strong id="weaponName" class="text-amber-100">Cinder Greatsword</strong></span>
-          <span>Armor: <strong id="armorName" class="text-stone-100">Ashwanderer Tunic</strong></span>
-          <span>Talisman: <strong id="talismanName" class="text-cyan-200">None</strong></span>
+          <span id="hudFlaskStat">Health Potion: <strong id="flaskCount" class="text-rose-300">4</strong></span>
+          <span id="hudWeaponStat">Weapon: <strong id="weaponName" class="text-amber-100">Cinder Greatsword</strong></span>
+          <span id="hudArmorStat">Armor: <strong id="armorName" class="text-stone-100">Ashwanderer Tunic</strong></span>
+          <span id="hudTalismanStat">Talisman: <strong id="talismanName" class="text-cyan-200">None</strong></span>
         </div>
         <div id="hudQuestTracker" class="hidden mt-2 pt-2 border-t border-amber-400/20 text-[11px] flex items-center justify-between gap-2">
           <span class="text-amber-200 font-semibold truncate" id="hudQuestTitle">Active Quest</span>
@@ -286,6 +377,34 @@
           <h3 class="font-display text-sm font-bold text-amber-200 mb-2">Travel Realms</h3>
           <div class="grid grid-cols-2 sm:grid-cols-4 gap-2" id="realmTravelList"></div>
         </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bastion Village Rebuilding Modal -->
+  <div id="villageRebuildModal" class="fixed inset-0 z-40 hidden items-center justify-center p-4 bg-black/80 backdrop-blur-sm">
+    <div class="w-full max-w-2xl gilded-panel p-5 sm:p-6 max-h-[86vh] flex flex-col">
+      <div class="flex items-start justify-between gap-3 border-b border-amber-400/20 pb-3">
+        <div>
+          <p class="text-[11px] uppercase tracking-[0.25em] text-amber-300/85 font-semibold">Village Reconstruction</p>
+          <h2 class="font-display text-xl sm:text-2xl font-bold text-amber-100 mt-0.5">Bastion Village Restoration</h2>
+          <p id="villageRebuildSubtitle" class="text-xs text-stone-300 mt-1">
+            Spend Ash to raise stone paths, cottages, groves, and welcome back the villagers.
+          </p>
+        </div>
+        <div class="text-right shrink-0">
+          <div class="text-[11px] uppercase tracking-wider text-stone-400">Available Ash</div>
+          <div id="villageRebuildAsh" class="font-display text-lg font-bold text-amber-300">0</div>
+        </div>
+      </div>
+
+      <div id="villageRebuildList" class="mt-4 overflow-y-auto grid grid-cols-1 sm:grid-cols-2 gap-3 pr-1 text-xs sm:text-sm"></div>
+
+      <div class="mt-5 pt-3 border-t border-stone-800 flex items-center justify-between gap-3">
+        <span id="villageRebuildProgressLabel" class="text-xs text-amber-200/90 font-semibold">Rebuilt: 0 / 5</span>
+        <button id="closeVillageRebuildBtn" type="button" class="gilded-btn px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold text-amber-100 cursor-pointer">
+          Done
+        </button>
       </div>
     </div>
   </div>
@@ -470,6 +589,25 @@
     </div>
   </div>
 
+  <!-- Dungeon Stairs Travel Choice Modal -->
+  <div id="dungeonGateModal" class="fixed inset-0 z-40 hidden items-center justify-center p-4 bg-black/75 backdrop-blur-sm">
+    <div class="w-full max-w-md gilded-panel p-6 text-center space-y-4">
+      <p class="text-xs uppercase tracking-[0.28em] text-amber-300/80 font-semibold">Subterranean Threshold</p>
+      <h2 id="dungeonGateTitle" class="font-display text-2xl font-bold text-amber-100">Dungeon Stairs</h2>
+      <p id="dungeonGateDesc" class="text-xs sm:text-sm text-stone-300 leading-relaxed">
+        The stone steps descend into the barred cells of High Bastion Dungeon. Do you wish to descend now?
+      </p>
+      <div class="pt-2 flex flex-col sm:flex-row gap-3 justify-center">
+        <button id="confirmDungeonGateBtn" type="button" class="gilded-btn px-4 py-2.5 rounded-lg text-xs sm:text-sm font-semibold text-amber-100 cursor-pointer">
+          Descend into Dungeon
+        </button>
+        <button id="cancelDungeonGateBtn" type="button" class="px-4 py-2.5 rounded-lg text-xs sm:text-sm font-semibold bg-stone-900 hover:bg-stone-800 border border-stone-700 text-stone-200 cursor-pointer">
+          Stay Here
+        </button>
+      </div>
+    </div>
+  </div>
+
   <!-- Death Modal -->
   <div id="deathModal" class="fixed inset-0 z-40 hidden items-center justify-center p-4 bg-black/85 backdrop-blur-sm">
     <div class="w-full max-w-md gilded-panel p-6 text-center space-y-4 border-rose-500/40">
@@ -535,6 +673,7 @@
     const titleOverlay = document.getElementById('titleOverlay');
     const hudOverlay = document.getElementById('hudOverlay');
     const arsenalModal = document.getElementById('arsenalModal');
+    const villageRebuildModal = document.getElementById('villageRebuildModal');
     const terminalPasswordModal = document.getElementById('terminalPasswordModal');
     const terminalPasswordForm = document.getElementById('terminalPasswordForm');
     const terminalPasswordInput = document.getElementById('terminalPasswordInput');
@@ -543,6 +682,7 @@
   const pauseModal = document.getElementById('pauseModal');
   const westGateModal = document.getElementById('westGateModal');
   const villageGateModal = document.getElementById('villageGateModal');
+  const dungeonGateModal = document.getElementById('dungeonGateModal');
   const deathModal = document.getElementById('deathModal');
   const controlsModal = document.getElementById('controlsModal');
     const npcModal = document.getElementById('npcModal');
@@ -2161,11 +2301,145 @@
     ];
 
     let activeKnightCastleNpcs = [...KNIGHT_CASTLE_NPCS];
-    let activeBastionVillageNpcs = [...BASTION_VILLAGE_NPCS, ...VILLAGE_RELOCATED_NPCS];
+    let activeBastionVillageNpcs = [];
     let activeFinalLevelNpcs = [FREDRICK_THE_END_NPC];
     let cottageOccupantsById = {};
     let villageOutdoorRoamingNpcs = [];
     let lastVillageDaylightState = null;
+
+    const VILLAGE_REBUILD_PROJECTS = [
+      {
+        id: 'stone_road_square',
+        name: 'Cobblestone Roads & Square',
+        cost: 120,
+        summary: 'Pave the central village road and market plaza with sturdy flagstones.'
+      },
+      {
+        id: 'cottages_hearth',
+        name: 'Timber Cottages & Hearths',
+        cost: 220,
+        summary: 'Raise warm timber cottages with glowing hearths and doors you can enter.'
+      },
+      {
+        id: 'orchard_fields',
+        name: 'Golden Wheat & Oak Groves',
+        cost: 180,
+        summary: 'Plant swaying wheat plots and leafy oaks around the village clearing.'
+      },
+      {
+        id: 'villagers_return',
+        name: 'Return of the Townsfolk',
+        cost: 260,
+        summary: 'Bring Elder Edmund, Blacksmith Torin, Merchant Pip, and villagers back to life.'
+      },
+      {
+        id: 'village_lanterns',
+        name: 'Waystone & Lantern Posts',
+        cost: 160,
+        summary: 'Erect carved stone lanterns and a village waystone marker.'
+      }
+    ];
+
+    function getVillageRebuildPillar() {
+      return {
+        x: 520,
+        y: 230,
+        radius: 28
+      };
+    }
+
+    function hasRebuiltVillageProject(projectId) {
+      return Boolean(state.villageRebuilt && state.villageRebuilt[projectId]);
+    }
+
+    function getVillageRebuiltCount() {
+      return VILLAGE_REBUILD_PROJECTS.filter((p) => hasRebuiltVillageProject(p.id)).length;
+    }
+
+    function openVillageRebuildModal() {
+      if (!state.active || state.realmIndex !== -3) return;
+      state.paused = true;
+      renderVillageRebuildModal();
+      villageRebuildModal?.classList.remove('hidden');
+      villageRebuildModal?.classList.add('flex');
+    }
+
+    function closeVillageRebuildModal() {
+      villageRebuildModal?.classList.add('hidden');
+      villageRebuildModal?.classList.remove('flex');
+      if (state.paused) {
+        state.paused = false;
+      }
+    }
+
+    function renderVillageRebuildModal() {
+      const list = document.getElementById('villageRebuildList');
+      const ashEl = document.getElementById('villageRebuildAsh');
+      const progEl = document.getElementById('villageRebuildProgressLabel');
+      if (!list) return;
+
+      const count = getVillageRebuiltCount();
+      if (ashEl) ashEl.textContent = state.ash;
+      if (progEl) progEl.textContent = `Rebuilt: ${count} / ${VILLAGE_REBUILD_PROJECTS.length}`;
+      list.innerHTML = '';
+
+      VILLAGE_REBUILD_PROJECTS.forEach((proj) => {
+        const built = hasRebuiltVillageProject(proj.id);
+        const canAfford = !built && state.ash >= proj.cost;
+        const card = document.createElement('div');
+        card.className = 'p-3.5 rounded-lg bg-stone-900/90 border border-stone-700/80 flex flex-col justify-between gap-3';
+        card.innerHTML = `
+          <div>
+            <div class="flex items-center justify-between gap-2">
+              <span class="font-display font-bold text-amber-100">${proj.name}</span>
+              <span class="text-[11px] px-2 py-0.5 rounded ${
+                built
+                  ? 'bg-emerald-500/15 border border-emerald-400/35 text-emerald-300'
+                  : 'bg-amber-500/15 border border-amber-400/25 text-amber-300'
+              }">${built ? 'Rebuilt' : `${proj.cost} Ash`}</span>
+            </div>
+            <p class="text-xs text-stone-300 mt-1 leading-relaxed">${proj.summary}</p>
+          </div>
+          <button type="button" ${built ? 'disabled' : ''} class="px-3 py-1.5 rounded text-xs font-semibold cursor-pointer ${
+            built
+              ? 'bg-stone-800/80 text-emerald-300 border border-emerald-500/30'
+              : canAfford
+              ? 'gilded-btn text-amber-100'
+              : 'bg-stone-800/80 text-stone-500 border border-stone-700'
+          }">${built ? 'Completed' : canAfford ? `Rebuild (${proj.cost} Ash)` : `Need ${proj.cost} Ash`}</button>
+        `;
+
+        const btn = card.querySelector('button');
+        btn?.addEventListener('click', () => {
+          if (built) return;
+          if (state.ash < proj.cost) {
+            showToast(`Need ${proj.cost} Ash to rebuild ${proj.name}`);
+            return;
+          }
+          state.ash -= proj.cost;
+          state.villageRebuilt[proj.id] = true;
+          if (proj.id === 'villagers_return') {
+            buildBastionVillageRoster();
+          }
+          for (let k = 0; k < 18; k++) {
+            const a = (k / 18) * Math.PI * 2;
+            const spd = 75 + Math.random() * 145;
+            state.particles.push({
+              x: state.player.x,
+              y: state.player.y,
+              vx: Math.cos(a) * spd,
+              vy: Math.sin(a) * spd,
+              life: 0.4 + Math.random() * 0.2,
+              color: k % 2 === 0 ? '#fbbf24' : '#fde68a'
+            });
+          }
+          updateHud();
+          renderVillageRebuildModal();
+          showToast(`Rebuilt: ${proj.name}!`);
+        });
+        list.appendChild(card);
+      });
+    }
 
     function hydrateNpcCombatState(npc) {
       if (!npc) return npc;
@@ -2187,121 +2461,23 @@
     }
 
     function isVillageDaytime() {
-      const cycle = getVillageDaylightInfo();
-      return cycle.phaseLabel === 'Day';
+      return true;
     }
 
     function moveVillagerIntoCottage(villager, cot) {
-      if (!villager || !cot) return;
-      cottageOccupantsById[cot.id] = cottageOccupantsById[cot.id] || [];
-      const alreadyInside = cottageOccupantsById[cot.id].some((v) => v.id === villager.id);
-      if (!alreadyInside) {
-        const indoorSpots = [
-          { x: WORLD_WIDTH * 0.5 - 75, y: WORLD_HEIGHT * 0.5 - 35 },
-          { x: WORLD_WIDTH * 0.5 + 115, y: WORLD_HEIGHT * 0.5 + 45 },
-          { x: WORLD_WIDTH * 0.5 + 55, y: WORLD_HEIGHT * 0.5 - 65 }
-        ];
-        const spot = indoorSpots[cottageOccupantsById[cot.id].length % indoorSpots.length];
-        cottageOccupantsById[cot.id].push({
-          ...villager,
-          x: spot.x,
-          y: spot.y,
-          cottageId: cot.id,
-          cottageName: cot.name
-        });
-      }
-      villageOutdoorRoamingNpcs = villageOutdoorRoamingNpcs.filter((v) => v.id !== villager.id);
-      activeBastionVillageNpcs = villageOutdoorRoamingNpcs;
+      return;
     }
 
     function syncVillageScheduleForDaylight(force = false) {
-      const isDay = isVillageDaytime();
-      if (!force && lastVillageDaylightState === isDay) return;
-      lastVillageDaylightState = isDay;
-
-      const cottages = getVillageCottages();
-      const allVillagers = [...BASTION_VILLAGE_NPCS, ...VILLAGE_RELOCATED_NPCS];
-      const nextCottageMap = {};
-      cottages.forEach((cot) => {
-        nextCottageMap[cot.id] = [];
-      });
-
-      const outdoorSpots = [
-        { x: 520, y: 470 },
-        { x: 420, y: 626 },
-        { x: 640, y: 626 },
-        { x: 350, y: 790 },
-        { x: 740, y: 790 },
-        { x: 450, y: 984 },
-        { x: 650, y: 984 },
-        { x: 520, y: 1120 },
-        { x: 920, y: 840 }
-      ];
-
-      if (isDay) {
-        const existingIndoor = Object.values(cottageOccupantsById).flat();
-        villageOutdoorRoamingNpcs = allVillagers.map((villager, idx) => {
-          const homeCot = cottages[idx % cottages.length];
-          const spot = outdoorSpots[idx % outdoorSpots.length];
-          const prev = existingIndoor.find((v) => v.id === villager.id) || villageOutdoorRoamingNpcs.find((v) => v.id === villager.id);
-          const startX = prev && typeof prev.x === 'number'
-            ? (state.realmIndex === -5 ? homeCot.doorX : prev.x)
-            : spot.x;
-          const startY = prev && typeof prev.y === 'number'
-            ? (state.realmIndex === -5 ? homeCot.doorY + 18 : prev.y)
-            : spot.y;
-          return hydrateNpcCombatState({
-            ...(prev || villager),
-            ...villager,
-            hp: prev && typeof prev.hp === 'number' ? prev.hp : undefined,
-            x: startX,
-            y: startY,
-            homeX: spot.x,
-            homeY: spot.y,
-            wanderAngle: (idx * 1.35) % (Math.PI * 2),
-            wanderTimer: 1.0 + (idx % 4) * 0.45,
-            cottageId: homeCot.id,
-            cottageName: homeCot.name,
-            returningHome: false
-          });
-        });
-        cottageOccupantsById = nextCottageMap;
-        activeBastionVillageNpcs = villageOutdoorRoamingNpcs;
-      } else {
-        const currentlyOutdoor = villageOutdoorRoamingNpcs.length > 0 ? [...villageOutdoorRoamingNpcs] : [];
-        const remainingForCottages = [];
-        allVillagers.forEach((villager, idx) => {
-          const cot = cottages[idx % cottages.length];
-          const activeOutdoor = currentlyOutdoor.find((v) => v.id === villager.id);
-          if (activeOutdoor && state.realmIndex === -3) {
-            remainingForCottages.push(hydrateNpcCombatState({
-              ...activeOutdoor,
-              cottageId: cot.id,
-              cottageName: cot.name,
-              returningHome: true
-            }));
-          } else {
-            const indoorSpots = [
-              { x: WORLD_WIDTH * 0.5 - 75, y: WORLD_HEIGHT * 0.5 - 35 },
-              { x: WORLD_WIDTH * 0.5 + 115, y: WORLD_HEIGHT * 0.5 + 45 },
-              { x: WORLD_WIDTH * 0.5 + 55, y: WORLD_HEIGHT * 0.5 - 65 }
-            ];
-            const spot = indoorSpots[nextCottageMap[cot.id].length % indoorSpots.length];
-            nextCottageMap[cot.id].push(hydrateNpcCombatState({
-              ...(activeOutdoor || villager),
-              ...villager,
-              hp: activeOutdoor && typeof activeOutdoor.hp === 'number' ? activeOutdoor.hp : undefined,
-              x: spot.x,
-              y: spot.y,
-              cottageId: cot.id,
-              cottageName: cot.name
-            }));
-          }
-        });
-        cottageOccupantsById = nextCottageMap;
-        villageOutdoorRoamingNpcs = remainingForCottages;
-        activeBastionVillageNpcs = villageOutdoorRoamingNpcs;
+      lastVillageDaylightState = true;
+      villageOutdoorRoamingNpcs = [];
+      cottageOccupantsById = {};
+      if (!hasRebuiltVillageProject('villagers_return')) {
+        activeBastionVillageNpcs = [];
+        return;
       }
+      const combined = [...BASTION_VILLAGE_NPCS, ...VILLAGE_RELOCATED_NPCS];
+      activeBastionVillageNpcs = combined.map((n) => hydrateNpcCombatState({ ...n }));
     }
 
     function buildBastionVillageRoster() {
@@ -2522,14 +2698,14 @@
     function getTopRightTerminal() {
       if (state.realmIndex === -4) {
         return {
-          x: DUNGEON_WORLD_WIDTH - 115,
-          y: 145,
+          x: DUNGEON_WORLD_WIDTH - 210,
+          y: DUNGEON_WORLD_HEIGHT * 0.5,
           radius: 36
         };
       }
       return {
-        x: WORLD_WIDTH - 125,
-        y: 155,
+        x: WORLD_WIDTH - 220,
+        y: 235,
         radius: 34
       };
     }
@@ -2583,13 +2759,30 @@
     }
 
     function getVillageCottages() {
+      if (!hasRebuiltVillageProject('cottages_hearth')) {
+        return [];
+      }
       return [
-        { id: 'cottage_nw', name: 'Mayor & Smith’s Cottage', x: 240, y: 420, w: 170, h: 120, roof: '#7c2d12', doorX: 325, doorY: 540 },
-        { id: 'cottage_ne', name: 'Tanner & Trader’s Cottage', x: 640, y: 420, w: 180, h: 120, roof: '#78350f', doorX: 730, doorY: 540 },
-        { id: 'cottage_mw', name: 'Apothecary’s Cottage', x: 180, y: 690, w: 150, h: 130, roof: '#713f12', doorX: 255, doorY: 820 },
-        { id: 'cottage_me', name: 'Carpenter’s Cottage', x: 770, y: 690, w: 165, h: 130, roof: '#7c2d12', doorX: 852, doorY: 820 },
-        { id: 'cottage_sw', name: 'Chandler’s Cottage', x: 210, y: 1030, w: 165, h: 120, roof: '#78350f', doorX: 292, doorY: 1150 },
-        { id: 'cottage_se', name: 'Shepherd & Scribe’s Cottage', x: 740, y: 1030, w: 170, h: 120, roof: '#713f12', doorX: 825, doorY: 1150 }
+        {
+          id: 'cottage_west',
+          name: 'West Hearth Cottage',
+          x: 260,
+          y: 520,
+          w: 150,
+          h: 112,
+          doorX: 335,
+          doorY: 576
+        },
+        {
+          id: 'cottage_east',
+          name: 'East Smithy Cottage',
+          x: 780,
+          y: 520,
+          w: 150,
+          h: 112,
+          doorX: 855,
+          doorY: 576
+        }
       ];
     }
 
@@ -2655,59 +2848,36 @@
         const stairs = getDungeonStairsBounds();
         boxes.push({ x: stairs.x, y: stairs.y, w: stairs.w, h: stairs.h });
       } else if (levelIdx === -3) {
-        const cottages = getVillageCottages();
-        for (const cot of cottages) {
-          const doorHalfW = 16;
-          const leftW = Math.max(0, (cot.doorX - doorHalfW) - cot.x);
-          const rightX = Math.min(cot.x + cot.w, cot.doorX + doorHalfW);
-          const rightW = Math.max(0, (cot.x + cot.w) - rightX);
-          if (leftW > 0) {
-            boxes.push({ x: cot.x, y: cot.y, w: leftW, h: cot.h });
+        const pillar = getVillageRebuildPillar();
+        circles.push({ x: pillar.x, y: pillar.y, r: pillar.radius * 0.78 });
+
+        for (const cot of getVillageCottages()) {
+          boxes.push({ x: cot.x - cot.w * 0.5, y: cot.y - cot.h * 0.5, w: cot.w, h: cot.h });
+        }
+
+        if (hasRebuiltVillageProject('orchard_fields')) {
+          const trees = [
+            [210, 340],
+            [860, 340],
+            [210, 860],
+            [860, 860]
+          ];
+          for (const [tx, ty] of trees) {
+            circles.push({ x: tx, y: ty, r: 22 });
           }
-          if (rightW > 0) {
-            boxes.push({ x: rightX, y: cot.y, w: rightW, h: cot.h });
+        }
+
+        if (hasRebuiltVillageProject('village_lanterns')) {
+          const lanterns = [
+            [430, 420],
+            [610, 420],
+            [430, 820],
+            [610, 820]
+          ];
+          for (const [lx, ly] of lanterns) {
+            circles.push({ x: lx, y: ly, r: 10 });
           }
-          // Upper lintel above doorway so tall/wide collision stays clean
-          boxes.push({ x: cot.doorX - doorHalfW, y: cot.y, w: doorHalfW * 2, h: cot.h - 38 });
         }
-
-        const wheatFields = [
-          { x: 1120, y: 200, w: 620, h: 460 },
-          { x: 1800, y: 200, w: 660, h: 460 },
-          { x: 1120, y: 740, w: 620, h: 610 },
-          { x: 1800, y: 740, w: 660, h: 610 }
-        ];
-        for (let fIdx = 0; fIdx < wheatFields.length; fIdx++) {
-          const wf = wheatFields[fIdx];
-          boxes.push({ x: wf.x, y: wf.y, w: wf.w, h: wf.h });
-          circles.push({ x: wf.x + wf.w * 0.5, y: wf.y + wf.h * 0.5, r: 16 });
-        }
-
-        const villageTrees = [
-          { x: 110, y: 145, r: 34 }, { x: 225, y: 138, r: 38 }, { x: 345, y: 148, r: 32 },
-          { x: 695, y: 144, r: 35 }, { x: 825, y: 136, r: 40 }, { x: 955, y: 146, r: 34 },
-          { x: 1085, y: 140, r: 36 }, { x: 1245, y: 138, r: 34 }, { x: 1410, y: 142, r: 38 },
-          { x: 1580, y: 136, r: 35 }, { x: 1755, y: 142, r: 37 }, { x: 1930, y: 138, r: 36 },
-          { x: 2110, y: 144, r: 39 }, { x: 2295, y: 138, r: 35 }, { x: 2475, y: 148, r: 38 },
-          { x: 98, y: 270, r: 36 }, { x: 106, y: 410, r: 38 }, { x: 96, y: 560, r: 34 },
-          { x: 104, y: 710, r: 36 }, { x: 96, y: 865, r: 39 }, { x: 108, y: 1020, r: 35 },
-          { x: 98, y: 1175, r: 37 }, { x: 106, y: 1330, r: 38 }, { x: 2515, y: 275, r: 36 },
-          { x: 2520, y: 435, r: 39 }, { x: 2512, y: 600, r: 35 }, { x: 2518, y: 765, r: 38 },
-          { x: 2510, y: 930, r: 36 }, { x: 2518, y: 1095, r: 39 }, { x: 2512, y: 1265, r: 37 },
-          { x: 195, y: 1405, r: 36 }, { x: 340, y: 1412, r: 38 }, { x: 495, y: 1404, r: 34 },
-          { x: 655, y: 1410, r: 37 }, { x: 820, y: 1405, r: 35 }, { x: 985, y: 1412, r: 39 },
-          { x: 1155, y: 1408, r: 35 }, { x: 1330, y: 1412, r: 38 }, { x: 1510, y: 1406, r: 36 },
-          { x: 1690, y: 1412, r: 39 }, { x: 1875, y: 1406, r: 35 }, { x: 2060, y: 1412, r: 38 },
-          { x: 2245, y: 1406, r: 36 }, { x: 2435, y: 1410, r: 39 }, { x: 1025, y: 340, r: 32 },
-          { x: 1030, y: 670, r: 34 }, { x: 1020, y: 1050, r: 33 }, { x: 165, y: 920, r: 29 },
-          { x: 935, y: 1210, r: 31 }
-        ];
-        for (const tr of villageTrees) {
-          circles.push({ x: tr.x, y: tr.y + tr.r * 0.25, r: tr.r * 0.42 });
-        }
-
-        // Keep gate structure
-        boxes.push({ x: 520 - 64, y: 210, w: 128, h: 44 });
       } else if (levelIdx === -4) {
         const upStairs = getDungeonAscentStairs();
         boxes.push({ x: upStairs.x, y: upStairs.y, w: upStairs.w, h: upStairs.h });
@@ -3135,7 +3305,43 @@
         poolCopy[i] = poolCopy[j];
         poolCopy[j] = tmp;
       }
-      return poolCopy.slice(0, 3);
+
+      const picked = [];
+      const usedNames = new Set();
+      const usedKinds = new Set();
+      const usedEffects = new Set();
+
+      // First pass: pick distinct names, distinct effects, and distinct upgrade kinds
+      for (const item of poolCopy) {
+        if (picked.length >= 3) break;
+        const kindKey = item.name.split(' ').slice(1).join(' ');
+        if (!usedNames.has(item.name) && !usedKinds.has(kindKey) && !usedEffects.has(item.effectLabel)) {
+          picked.push(item);
+          usedNames.add(item.name);
+          usedKinds.add(kindKey);
+          usedEffects.add(item.effectLabel);
+        }
+      }
+
+      // Second pass: ensure distinct names and distinct effects if needed
+      for (const item of poolCopy) {
+        if (picked.length >= 3) break;
+        if (!usedNames.has(item.name) && !usedEffects.has(item.effectLabel)) {
+          picked.push(item);
+          usedNames.add(item.name);
+          usedEffects.add(item.effectLabel);
+        }
+      }
+
+      // Third pass: guarantee three unique items by id/name
+      for (const item of poolCopy) {
+        if (picked.length >= 3) break;
+        if (!picked.some((p) => p.id === item.id || p.name === item.name)) {
+          picked.push(item);
+        }
+      }
+
+      return picked.slice(0, 3);
     }
 
     const state = {
@@ -3167,6 +3373,13 @@
       arsenalOpenedViaTerminal: false,
       cellBarHits: 0,
       cellBarsBroken: false,
+      villageRebuilt: {
+        stone_road_square: false,
+        cottages_hearth: false,
+        orchard_fields: false,
+        villagers_return: false,
+        village_lanterns: false
+      },
       camera: { x: 0, y: 0 },
       ash: 120,
       upgrades: {
@@ -3420,51 +3633,7 @@
     }
 
     function spawnBastionVillageNightEnemies() {
-      if (state.realmIndex !== -3 || isVillageDaytime()) return;
-      const alreadySpawned = state.enemies.some((e) => String(e.id || '').startsWith('village_night_'));
-      if (alreadySpawned) return;
-
-      const scale = Math.max(0, state.lastCombatRealmIndex || 0);
-      const nightSpots = [
-        { x: 960, y: 360, type: 'raider', name: 'Nightfall Raider' },
-        { x: 1320, y: 420, type: 'warden', name: 'Dusk Stalker' },
-        { x: 1680, y: 520, type: 'brute', name: 'Shadow Brute' },
-        { x: 1180, y: 880, type: 'raider', name: 'Moonlit Marauder' },
-        { x: 1560, y: 980, type: 'warden', name: 'Nightwatch Prowler' },
-        { x: 880, y: 1180, type: 'raider', name: 'Hollow Prowler' }
-      ];
-
-      nightSpots.forEach((spot, i) => {
-        if (Math.hypot(spot.x - state.player.x, spot.y - state.player.y) < 170) return;
-        const isBrute = spot.type === 'brute';
-        const isWarden = spot.type === 'warden';
-        const maxHp = Math.round((isBrute ? 115 : isWarden ? 95 : 74) * (1 + scale * 0.14));
-        state.enemies.push({
-          id: `village_night_${i}`,
-          x: spot.x,
-          y: spot.y,
-          homeX: spot.x,
-          homeY: spot.y,
-          patrolAngle: (i * 1.1) % (Math.PI * 2),
-          patrolTimer: 0.9 + (i % 3) * 0.35,
-          radius: isBrute ? 22 : isWarden ? 19 : 17,
-          hp: maxHp,
-          maxHp,
-          damage: Math.round((isBrute ? 24 : isWarden ? 20 : 16) * (1 + scale * 0.12)),
-          speed: isBrute ? 132 : isWarden ? 146 : 164,
-          archetype: spot.type,
-          name: spot.name,
-          color: '#a855f7',
-          armorColor: '#1e1b4b',
-          plateColor: '#312e81',
-          weaponColor: '#c084fc',
-          weaponStyle: isBrute ? 'axe' : isWarden ? 'halberd' : 'arming_sword',
-          ashReward: Math.round((isBrute ? 55 : isWarden ? 46 : 36) * (1 + scale * 0.1)),
-          attackCooldown: 0.65 + (i % 3) * 0.25,
-          telegraph: 0,
-          hitFlash: 0
-        });
-      });
+      return;
     }
 
     function spawnRealmEntities(levelIdx) {
@@ -3475,9 +3644,6 @@
       state.slashes = [];
 
       if (levelIdx === -3) {
-        if (!isVillageDaytime()) {
-          spawnBastionVillageNightEnemies();
-        }
         return;
       }
 
@@ -3573,18 +3739,17 @@
           plateColor: '#3f3f46',
           weaponStyle: 'axe'
         },
-    function updateCamera() {
-      const w = window.innerWidth;
-      const h = window.innerHeight;
-      const worldW = state.realmIndex === -4 ? DUNGEON_WORLD_WIDTH : WORLD_WIDTH;
-      const worldH = state.realmIndex === -4 ? DUNGEON_WORLD_HEIGHT : WORLD_HEIGHT;
-      const targetX = state.player.x - w * 0.5;
-      const targetY = state.player.y - h * 0.5;
-      const maxX = Math.max(0, worldW - w);
-      const maxY = Math.max(0, worldH - h);
-      state.camera.x = Math.max(0, Math.min(maxX, targetX));
-      state.camera.y = Math.max(0, Math.min(maxY, targetY));
-    }
+        {
+          archetype: 'warden',
+          radius: 20,
+          hpMult: 1.25,
+          dmgMult: 1.15,
+          spdMult: 0.98,
+          ashMult: 1.25,
+          armorColor: '#1e293b',
+          plateColor: '#334155',
+          weaponStyle: 'halberd'
+        }
       ];
 
       const enemyCount = Math.min(18, 9 + Math.floor(scale * 0.35));
@@ -4816,6 +4981,64 @@
       travelThroughCarpetSouthGate();
     }
 
+    function openDungeonGateModal() {
+      if (!state.active || (state.realmIndex !== -2 && state.realmIndex !== -4)) return;
+      state.player.vx = 0;
+      state.player.vy = 0;
+      state.player.rollTimer = 0;
+      state.keys = {};
+      state.paused = true;
+
+      const titleEl = document.getElementById('dungeonGateTitle');
+      const descEl = document.getElementById('dungeonGateDesc');
+      const confirmBtn = document.getElementById('confirmDungeonGateBtn');
+      const cancelBtn = document.getElementById('cancelDungeonGateBtn');
+
+      if (state.realmIndex === -4) {
+        if (titleEl) titleEl.textContent = 'Dungeon Ascent Stairs';
+        if (descEl) descEl.textContent = 'The stone steps lead back up into the main hall of High Bastion Keep. Do you wish to ascend now?';
+        if (confirmBtn) confirmBtn.textContent = 'Ascend to Keep';
+        if (cancelBtn) cancelBtn.textContent = 'Stay in Dungeon';
+      } else {
+        if (titleEl) titleEl.textContent = 'Dungeon Stairs';
+        if (descEl) descEl.textContent = 'The stone steps descend into the barred cells of High Bastion Dungeon. Do you wish to descend now?';
+        if (confirmBtn) confirmBtn.textContent = 'Descend into Dungeon';
+        if (cancelBtn) cancelBtn.textContent = 'Stay in Keep';
+      }
+
+      dungeonGateModal?.classList.remove('hidden');
+      dungeonGateModal?.classList.add('flex');
+    }
+
+    function closeDungeonGateModal() {
+      dungeonGateModal?.classList.add('hidden');
+      dungeonGateModal?.classList.remove('flex');
+      const pHitRadius = state.player.radius || 18;
+      if (state.realmIndex === -2) {
+        const stairs = getDungeonStairsBounds();
+        if (state.player.y >= stairs.y - pHitRadius - 10) {
+          state.player.y = stairs.y - pHitRadius - 12;
+        }
+      } else if (state.realmIndex === -4) {
+        const upStairs = getDungeonAscentStairs();
+        if (state.player.y <= upStairs.y + upStairs.h + pHitRadius + 10) {
+          state.player.y = upStairs.y + upStairs.h + pHitRadius + 12;
+        }
+      }
+      state.paused = false;
+    }
+
+    function confirmTravelThroughDungeonGate() {
+      dungeonGateModal?.classList.add('hidden');
+      dungeonGateModal?.classList.remove('flex');
+      state.paused = false;
+      if (state.realmIndex === -2) {
+        enterBastionDungeon();
+      } else if (state.realmIndex === -4) {
+        ascendFromBastionDungeon();
+      }
+    }
+
     function toggleArsenal(forceOpen, viaTerminal = false) {
       if (!state.active) return;
       if (state.paused) {
@@ -4857,6 +5080,8 @@
       const realm = getLevelConfig(state.realmIndex);
       const cls = CLASSES[state.selectedClass] || CLASSES.knight;
       const p = state.player;
+      const isSafeZone = Boolean(realm.isPeacefulCastle || realm.isKnightCastle || realm.isVillage || realm.isCottageInterior);
+
       document.getElementById('realmLabel').textContent = realm.name;
       const classBadgeEl = document.getElementById('classBadge');
       if (classBadgeEl) {
@@ -4864,6 +5089,19 @@
         classBadgeEl.style.color = cls.badgeColor;
       }
       document.getElementById('modeBadge').textContent = state.mode === 'story' ? 'Story' : 'Free Roam';
+
+      const combatMetersEl = document.getElementById('hudCombatMeters');
+      const flaskStatEl = document.getElementById('hudFlaskStat');
+      const weaponStatEl = document.getElementById('hudWeaponStat');
+      const armorStatEl = document.getElementById('hudArmorStat');
+      const talismanStatEl = document.getElementById('hudTalismanStat');
+
+      if (combatMetersEl) combatMetersEl.classList.toggle('hidden', isSafeZone);
+      if (flaskStatEl) flaskStatEl.classList.toggle('hidden', isSafeZone);
+      if (weaponStatEl) weaponStatEl.classList.toggle('hidden', isSafeZone);
+      if (armorStatEl) armorStatEl.classList.toggle('hidden', isSafeZone);
+      if (talismanStatEl) talismanStatEl.classList.toggle('hidden', isSafeZone);
+
       document.getElementById('hpText').textContent = `${Math.ceil(p.hp)} / ${p.maxHp}`;
       document.getElementById('hpBar').style.width = `${Math.max(0, (p.hp / p.maxHp) * 100)}%`;
       document.getElementById('staminaText').textContent = `${Math.floor(p.stamina)} / ${p.maxStamina}`;
@@ -4906,17 +5144,20 @@
     function update(dt) {
       const w = window.innerWidth;
       const h = window.innerHeight;
-      const timeSec = performance.now() * 0.001;
+      const isStillOpening = !state.active && state.openingScreenActive;
+      const timeSec = isStillOpening ? 0 : performance.now() * 0.001;
 
-      for (const em of state.embers) {
-        em.y -= em.speedY * dt;
-        em.x += (em.driftX + Math.sin(timeSec * 1.4 + em.phase) * 14) * dt;
-        if (em.y < -12) {
-          em.y = h + 12;
-          em.x = Math.random() * w;
+      if (!isStillOpening) {
+        for (const em of state.embers) {
+          em.y -= em.speedY * dt;
+          em.x += (em.driftX + Math.sin(timeSec * 1.4 + em.phase) * 14) * dt;
+          if (em.y < -12) {
+            em.y = h + 12;
+            em.x = Math.random() * w;
+          }
+          if (em.x < -20) em.x = w + 20;
+          if (em.x > w + 20) em.x = -20;
         }
-        if (em.x < -20) em.x = w + 20;
-        if (em.x > w + 20) em.x = -20;
       }
 
       soundtrackEngine.update(dt);
@@ -4934,79 +5175,11 @@
       const p = state.player;
 
       if (state.realmIndex === -3 || state.realmIndex === -5) {
-        state.villageTimeOfDay = ((state.villageTimeOfDay || 0) + dt / 150) % 1;
-        const wasDay = lastVillageDaylightState;
-        syncVillageScheduleForDaylight(false);
-        if (isVillageDaytime() && state.enemies.some((e) => String(e.id || '').startsWith('village_night_'))) {
-          state.enemies = state.enemies.filter((e) => !String(e.id || '').startsWith('village_night_'));
-        }
-        if (wasDay !== null && wasDay !== lastVillageDaylightState && state.active) {
-          if (lastVillageDaylightState) {
-            showToast('Daybreak in Bastion Village — Night raiders vanish and villagers step outside');
-          } else {
-            if (state.realmIndex === -3) {
-              spawnBastionVillageNightEnemies();
-            }
-            showToast('Night falls over Bastion Village — Night raiders prowl the village!');
-          }
-        } else if (state.realmIndex === -3 && !isVillageDaytime() && state.enemies.length === 0) {
-          spawnBastionVillageNightEnemies();
-        }
-
-        if (state.realmIndex === -3) {
-          const cottages = getVillageCottages();
-          const villageHitboxes = getRealmHitboxes(-3);
-          const stillOutdoor = [];
-          for (let nIdx = 0; nIdx < villageOutdoorRoamingNpcs.length; nIdx++) {
-            const npc = villageOutdoorRoamingNpcs[nIdx];
-            const targetCot = cottages.find((c) => c.id === npc.cottageId) || cottages[0];
-            if (!isVillageDaytime() || npc.returningHome) {
-              const dx = targetCot.doorX - npc.x;
-              const dy = targetCot.doorY - npc.y;
-              const distToDoor = Math.hypot(dx, dy);
-              if (distToDoor <= 16) {
-                moveVillagerIntoCottage(npc, targetCot);
-                continue;
-              }
-              const moveAngle = Math.atan2(dy, dx);
-              npc.x += Math.cos(moveAngle) * 76 * dt;
-              npc.y += Math.sin(moveAngle) * 76 * dt;
-              resolveCircleAgainstHitboxes(npc, villageHitboxes);
-              stillOutdoor.push(npc);
-              continue;
-            }
-
-            npc.wanderTimer = (npc.wanderTimer ?? 1.0) - dt;
-            if (npc.wanderTimer <= 0) {
-              const distHome = Math.hypot((npc.homeX ?? npc.x) - npc.x, (npc.homeY ?? npc.y) - npc.y);
-              npc.wanderAngle = distHome > 165
-                ? Math.atan2((npc.homeY ?? npc.y) - npc.y, (npc.homeX ?? npc.x) - npc.x) + (Math.random() - 0.5) * 0.65
-                : Math.random() * Math.PI * 2;
-              npc.wanderTimer = 1.0 + Math.random() * 1.5;
-            }
-
-            const prevX = npc.x;
-            const prevY = npc.y;
-            const moveSpd = 64;
-            npc.x += Math.cos(npc.wanderAngle) * moveSpd * dt;
-            npc.y += Math.sin(npc.wanderAngle) * moveSpd * dt;
-            npc.x = Math.max(110, Math.min(1060, npc.x));
-            npc.y = Math.max(255, Math.min(1345, npc.y));
-            resolveCircleAgainstHitboxes(npc, villageHitboxes);
-
-            if (Math.hypot(npc.x - prevX, npc.y - prevY) < moveSpd * dt * 0.35) {
-              npc.wanderAngle = (npc.wanderAngle + Math.PI * 0.55 + Math.random() * 0.6) % (Math.PI * 2);
-              npc.wanderTimer = 0.8 + Math.random() * 0.8;
-            }
-
-            for (let oIdx = 0; oIdx < stillOutdoor.length; oIdx++) {
-              resolveEntityPairSeparation(npc, stillOutdoor[oIdx], 6);
-            }
-            stillOutdoor.push(npc);
-          }
-          villageOutdoorRoamingNpcs = stillOutdoor;
-          activeBastionVillageNpcs = villageOutdoorRoamingNpcs;
-        }
+        state.villageTimeOfDay = 0.5;
+        lastVillageDaylightState = true;
+        villageOutdoorRoamingNpcs = [];
+        cottageOccupantsById = {};
+        activeBastionVillageNpcs = [];
       }
 
       p.attackTimer = Math.max(0, p.attackTimer - dt);
@@ -5090,6 +5263,34 @@
         if (touchingSouthGate) {
           p.y = Math.min(p.y, southGate.y - 16 - pHitRadius - 7);
           openVillageGateModal();
+          return;
+        }
+      }
+
+      if (state.realmIndex === -2 && dungeonGateModal?.classList.contains('hidden')) {
+        const stairs = getDungeonStairsBounds();
+        const scx = stairs.x + stairs.w * 0.5;
+        const scy = stairs.y + stairs.h * 0.5;
+        const touchingDownStairs =
+          Math.abs(p.x - scx) <= stairs.w * 0.5 + pHitRadius + 6 &&
+          Math.abs(p.y - scy) <= stairs.h * 0.5 + pHitRadius + 6;
+        if (touchingDownStairs) {
+          p.y = Math.min(p.y, stairs.y - pHitRadius - 8);
+          openDungeonGateModal();
+          return;
+        }
+      }
+
+      if (state.realmIndex === -4 && dungeonGateModal?.classList.contains('hidden')) {
+        const upStairs = getDungeonAscentStairs();
+        const ucx = upStairs.x + upStairs.w * 0.5;
+        const ucy = upStairs.y + upStairs.h * 0.5;
+        const touchingUpStairs =
+          Math.abs(p.x - ucx) <= upStairs.w * 0.5 + pHitRadius + 6 &&
+          Math.abs(p.y - ucy) <= upStairs.h * 0.5 + pHitRadius + 6;
+        if (touchingUpStairs) {
+          p.y = Math.max(p.y, upStairs.y + upStairs.h + pHitRadius + 8);
+          openDungeonGateModal();
           return;
         }
       }
@@ -5193,24 +5394,40 @@
 
         resolveCircleAgainstHitboxes(e, realmHitboxes);
         resolveEntityPairSeparation(p, e, 2);
-        e.x = Math.max(40 + e.radius, Math.min(activeWorldW - 40 - e.radius, e.x));
-        e.y = Math.max(88 + e.radius, Math.min(activeWorldH - 40 - e.radius, e.y));
+        e.x = Math.max(44 + e.radius, Math.min(activeWorldW - 44 - e.radius, e.x));
+        e.y = Math.max(92 + e.radius, Math.min(activeWorldH - 44 - e.radius, e.y));
         aliveEnemies.push(e);
       }
+
       state.enemies = aliveEnemies;
-
-      for (let i = 0; i < state.enemies.length; i++) {
-        for (let j = i + 1; j < state.enemies.length; j++) {
-          resolveEntityPairSeparation(state.enemies[i], state.enemies[j], 2);
-          resolveCircleAgainstHitboxes(state.enemies[i], realmHitboxes);
-          resolveCircleAgainstHitboxes(state.enemies[j], realmHitboxes);
-        }
-      }
-
       if (foesDefeatedThisTick > 0) {
         checkClassUnlocks();
+        updateHud();
       }
-      if (state.realmIndex >= 0 && state.enemies.length === 0 && !state.boss && state.pendingBoss) {
+
+      if (state.realmIndex >= 0 && state.enemies.length === 0 && !state.boss) {
+        if (!state.pendingBoss) {
+          const cfg = getLevelConfig(state.realmIndex);
+          const scale = cfg.enemyScale || 0;
+          const bossMaxHp = cfg.bossHp || 665;
+          state.pendingBoss = {
+            name: cfg.bossName || 'Realm Sovereign',
+            weaponId: cfg.bossWeaponId || 'vaelen_cinderbrand',
+            x: WORLD_WIDTH - 420,
+            y: WORLD_HEIGHT * 0.5,
+            radius: 30,
+            hp: bossMaxHp,
+            maxHp: bossMaxHp,
+            damage: Math.round(36 * (1 + scale * 0.16)),
+            speed: 158,
+            color: cfg.accent || '#f59e0b',
+            ashReward: Math.round(280 * (1 + scale * 0.2)),
+            alive: true,
+            attackCooldown: 0.75,
+            telegraph: 0,
+            hitFlash: 0
+          };
+        }
         const spawnX = Math.max(460, Math.min(WORLD_WIDTH - 240, p.x + 260));
         const spawnY = Math.max(160, Math.min(WORLD_HEIGHT - 160, p.y));
         state.boss = {
@@ -5268,7 +5485,7 @@
             state.pendingBossUpgrade = {
               bossName: b.name,
               ashEarned: reward,
-              shouldAdvanceStory: false
+              shouldAdvanceStory: state.realmIndex < TOTAL_LEVELS - 1
             };
             showToast('Enemy Defeated');
           }
@@ -5467,9 +5684,12 @@
       attacking = false,
       attackProgress = 0,
       attackType = 'light',
-      hitFlash = 0
+      hitFlash = 0,
+      staticPose = false
     }) {
-      const stride = rolling ? Math.sin(performance.now() * 0.03) * 5 : Math.sin(performance.now() * 0.012) * 2.5;
+      const stride = staticPose
+        ? 0
+        : (rolling ? Math.sin(performance.now() * 0.03) * 5 : Math.sin(performance.now() * 0.012) * 2.5);
       const rawT = attacking ? Math.min(1, Math.max(0, attackProgress)) : 0;
       const heavyCurve = rawT < 0.38
         ? -1.25 * Math.pow(rawT / 0.38, 1.35)
@@ -5926,97 +6146,232 @@
     function render(dt = 0) {
       const w = window.innerWidth;
       const h = window.innerHeight;
-      const timeSec = performance.now() * 0.001;
+      const isStillOpening = !state.active && state.openingScreenActive;
+      const timeSec = isStillOpening ? 0 : performance.now() * 0.001;
 
       if (!state.active) {
         if (!state.embers || state.embers.length === 0) {
-          state.embers = Array.from({ length: 58 }, () => ({
+          state.embers = Array.from({ length: 78 }, () => ({
             x: Math.random() * Math.max(400, w),
             y: Math.random() * Math.max(300, h),
-            speedY: 18 + Math.random() * 34,
-            driftX: (Math.random() - 0.5) * 18,
+            speedY: 20 + Math.random() * 42,
+            driftX: (Math.random() - 0.5) * 24,
             phase: Math.random() * Math.PI * 2,
-            size: 1.2 + Math.random() * 2.4,
-            alpha: 0.35 + Math.random() * 0.65
+            size: 1.0 + Math.random() * 2.5,
+            alpha: 0.35 + Math.random() * 0.65,
+            isSmoke: Math.random() < 0.24
           }));
         }
 
+        // Deep atmospheric twilight sky gradient
         const bgGrad = ctx.createLinearGradient(0, 0, 0, h);
-        bgGrad.addColorStop(0, '#07060c');
-        bgGrad.addColorStop(0.48, '#1b111c');
-        bgGrad.addColorStop(0.82, '#231312');
+        bgGrad.addColorStop(0, '#05060b');
+        bgGrad.addColorStop(0.28, '#0f1320');
+        bgGrad.addColorStop(0.56, '#1c1824');
+        bgGrad.addColorStop(0.8, '#281816');
         bgGrad.addColorStop(1, '#09070a');
         ctx.fillStyle = bgGrad;
         ctx.fillRect(0, 0, w, h);
 
-        for (let s = 0; s < 54; s++) {
-          const sx = ((s * 193 + 47) % Math.max(240, w));
-          const sy = ((s * 97 + 19) % Math.max(120, Math.floor(h * 0.48)));
-          const twinkle = 0.35 + 0.65 * Math.abs(Math.sin(timeSec * 1.8 + s * 0.9));
-          ctx.fillStyle = `rgba(254, 243, 199, ${twinkle * 0.72})`;
+        // Subtle high-altitude cirrus cloud bands
+        for (let c = 0; c < 6; c++) {
+          const cy = h * (0.1 + c * 0.065);
+          const cx = w * (0.2 + ((c * 0.23) % 0.7)) + (isStillOpening ? 0 : Math.sin(timeSec * 0.08 + c) * 28);
+          const cw = w * (0.32 + (c % 3) * 0.12);
+          const cloudGrad = ctx.createRadialGradient(cx, cy, 8, cx, cy, cw * 0.5);
+          cloudGrad.addColorStop(0, 'rgba(148, 163, 184, 0.06)');
+          cloudGrad.addColorStop(0.55, 'rgba(71, 85, 105, 0.03)');
+          cloudGrad.addColorStop(1, 'rgba(0, 0, 0, 0)');
+          ctx.fillStyle = cloudGrad;
           ctx.beginPath();
-          ctx.arc(sx, sy, s % 5 === 0 ? 1.9 : 1.1, 0, Math.PI * 2);
+          ctx.ellipse(cx, cy, cw * 0.5, 24 + (c % 2) * 14, 0, 0, Math.PI * 2);
           ctx.fill();
         }
 
+        // Crisp starfield fading near the horizon
+        for (let s = 0; s < 86; s++) {
+          const sx = ((s * 193 + 47) % Math.max(240, w));
+          const sy = ((s * 97 + 19) % Math.max(120, Math.floor(h * 0.52)));
+          const horizonFade = Math.max(0, 1 - sy / (h * 0.52));
+          const twinkle = isStillOpening ? 0.85 : 0.35 + 0.65 * Math.abs(Math.sin(timeSec * 1.6 + s * 0.9));
+          ctx.fillStyle = `rgba(248, 250, 252, ${twinkle * horizonFade * 0.82})`;
+          ctx.beginPath();
+          ctx.arc(sx, sy, s % 7 === 0 ? 1.7 : 1.0, 0, Math.PI * 2);
+          ctx.fill();
+        }
+
+        // Volumetric Celestial Eclipse & Corona
         const moonX = w * 0.5;
-        const moonY = h * 0.24;
-        const eclipsePulse = 1 + Math.sin(timeSec * 1.4) * 0.04;
-        const glow = ctx.createRadialGradient(moonX, moonY, 18, moonX, moonY, Math.max(w, h) * 0.5 * eclipsePulse);
-        glow.addColorStop(0, 'rgba(251, 191, 36, 0.32)');
-        glow.addColorStop(0.35, 'rgba(180, 83, 9, 0.14)');
-        glow.addColorStop(0.7, 'rgba(127, 29, 29, 0.06)');
+        const moonY = h * 0.23;
+        const eclipsePulse = isStillOpening ? 1 : 1 + Math.sin(timeSec * 1.2) * 0.035;
+
+        // Atmospheric corona scattering
+        const glow = ctx.createRadialGradient(moonX, moonY, 18, moonX, moonY, Math.max(w, h) * 0.56 * eclipsePulse);
+        glow.addColorStop(0, 'rgba(254, 243, 199, 0.36)');
+        glow.addColorStop(0.18, 'rgba(245, 158, 11, 0.22)');
+        glow.addColorStop(0.45, 'rgba(180, 83, 9, 0.1)');
+        glow.addColorStop(0.75, 'rgba(127, 29, 29, 0.04)');
         glow.addColorStop(1, 'rgba(0, 0, 0, 0)');
         ctx.fillStyle = glow;
         ctx.fillRect(0, 0, w, h);
 
-        // Eclipse ring & crescent
-        ctx.strokeStyle = 'rgba(253, 224, 71, 0.35)';
-        ctx.lineWidth = 2;
+        // Volumetric god-rays streaming from behind the eclipse
+        ctx.save();
+        ctx.translate(moonX, moonY);
+        for (let r = 0; r < 7; r++) {
+          const rayAngle = -Math.PI * 0.18 + r * 0.26 + (isStillOpening ? 0 : Math.sin(timeSec * 0.35 + r) * 0.025);
+          ctx.save();
+          ctx.rotate(rayAngle);
+          const rayGrad = ctx.createLinearGradient(0, 36, 0, h * 0.68);
+          rayGrad.addColorStop(0, 'rgba(253, 230, 138, 0.075)');
+          rayGrad.addColorStop(0.55, 'rgba(245, 158, 11, 0.025)');
+          rayGrad.addColorStop(1, 'rgba(0, 0, 0, 0)');
+          ctx.fillStyle = rayGrad;
+          ctx.beginPath();
+          ctx.moveTo(-14, 38);
+          ctx.lineTo(14, 38);
+          ctx.lineTo(72 + r * 10, h * 0.68);
+          ctx.lineTo(-72 - r * 10, h * 0.68);
+          ctx.closePath();
+          ctx.fill();
+          ctx.restore();
+        }
+        ctx.restore();
+
+        // Outer solar corona ring
+        ctx.strokeStyle = 'rgba(253, 224, 71, 0.32)';
+        ctx.lineWidth = 2.2;
         ctx.beginPath();
-        ctx.arc(moonX, moonY, 54 * eclipsePulse, 0, Math.PI * 2);
+        ctx.arc(moonX, moonY, 56 * eclipsePulse, 0, Math.PI * 2);
         ctx.stroke();
 
-        ctx.fillStyle = 'rgba(254, 243, 199, 0.92)';
+        // Moon disc with realistic shaded terminator & lunar maria texture
+        ctx.save();
         ctx.beginPath();
-        ctx.arc(moonX, moonY, 44, 0, Math.PI * 2);
-        ctx.fill();
-        ctx.fillStyle = '#150e18';
+        ctx.arc(moonX, moonY, 45, 0, Math.PI * 2);
+        ctx.clip();
+
+        const moonDiscGrad = ctx.createRadialGradient(moonX - 14, moonY - 12, 4, moonX, moonY, 46);
+        moonDiscGrad.addColorStop(0, '#fffbeb');
+        moonDiscGrad.addColorStop(0.65, '#fde68a');
+        moonDiscGrad.addColorStop(1, '#d97706');
+        ctx.fillStyle = moonDiscGrad;
+        ctx.fillRect(moonX - 50, moonY - 50, 100, 100);
+
+        // Subtle lunar craters/maria shading
+        ctx.fillStyle = 'rgba(120, 53, 15, 0.14)';
         ctx.beginPath();
-        ctx.arc(moonX + 13, moonY - 5, 39, 0, Math.PI * 2);
+        ctx.arc(moonX - 16, moonY - 8, 11, 0, Math.PI * 2);
+        ctx.arc(moonX - 6, moonY + 14, 14, 0, Math.PI * 2);
+        ctx.arc(moonX - 24, moonY + 10, 7, 0, Math.PI * 2);
         ctx.fill();
 
-        // Distant mountain ridge
-        ctx.fillStyle = '#110c15';
+        // Eclipse shadow body
+        ctx.fillStyle = '#0c0a12';
         ctx.beginPath();
-        ctx.moveTo(0, h * 0.76);
-        ctx.lineTo(w * 0.14, h * 0.57);
-        ctx.lineTo(w * 0.28, h * 0.67);
-        ctx.lineTo(w * 0.42, h * 0.52);
-        ctx.lineTo(w * 0.5, h * 0.58);
-        ctx.lineTo(w * 0.61, h * 0.49);
-        ctx.lineTo(w * 0.76, h * 0.64);
-        ctx.lineTo(w * 0.89, h * 0.55);
-        ctx.lineTo(w, h * 0.68);
+        ctx.arc(moonX + 14, moonY - 5, 40, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+
+        // Layer 1: Far snow-dusted & backlit mountain range
+        const farMtnGrad = ctx.createLinearGradient(0, h * 0.44, 0, h * 0.78);
+        farMtnGrad.addColorStop(0, '#272233');
+        farMtnGrad.addColorStop(1, '#120f19');
+        ctx.fillStyle = farMtnGrad;
+        ctx.beginPath();
+        ctx.moveTo(0, h * 0.74);
+        ctx.lineTo(w * 0.08, h * 0.56);
+        ctx.lineTo(w * 0.16, h * 0.63);
+        ctx.lineTo(w * 0.26, h * 0.49);
+        ctx.lineTo(w * 0.36, h * 0.61);
+        ctx.lineTo(w * 0.45, h * 0.47);
+        ctx.lineTo(w * 0.54, h * 0.54);
+        ctx.lineTo(w * 0.65, h * 0.45);
+        ctx.lineTo(w * 0.77, h * 0.59);
+        ctx.lineTo(w * 0.88, h * 0.5);
+        ctx.lineTo(w, h * 0.64);
         ctx.lineTo(w, h);
         ctx.lineTo(0, h);
         ctx.closePath();
         ctx.fill();
 
-        // Shattered Citadel spires
-        for (const [tx, th] of [[w * 0.46, 0.21], [w * 0.5, 0.27], [w * 0.54, 0.22]]) {
-          ctx.fillStyle = '#0c0910';
-          ctx.fillRect(tx - 11, h * (0.68 - th), 22, h * th);
+        // Rim light along far mountain ridges
+        ctx.strokeStyle = 'rgba(253, 230, 138, 0.14)';
+        ctx.lineWidth = 1.5;
+        ctx.stroke();
+
+        // Atmospheric valley mist between mountain layers
+        const mistGrad1 = ctx.createLinearGradient(0, h * 0.52, 0, h * 0.76);
+        mistGrad1.addColorStop(0, 'rgba(30, 27, 46, 0)');
+        mistGrad1.addColorStop(0.55, 'rgba(51, 43, 66, 0.34)');
+        mistGrad1.addColorStop(1, 'rgba(18, 14, 24, 0.75)');
+        ctx.fillStyle = mistGrad1;
+        ctx.fillRect(0, h * 0.52, w, h * 0.25);
+
+        // Layer 2: Mid-ground craggy ridge & High Bastion Citadel battlements
+        const midMtnGrad = ctx.createLinearGradient(0, h * 0.52, 0, h * 0.86);
+        midMtnGrad.addColorStop(0, '#18131e');
+        midMtnGrad.addColorStop(1, '#0b090e');
+        ctx.fillStyle = midMtnGrad;
+        ctx.beginPath();
+        ctx.moveTo(0, h * 0.79);
+        ctx.lineTo(w * 0.14, h * 0.62);
+        ctx.lineTo(w * 0.29, h * 0.71);
+        ctx.lineTo(w * 0.41, h * 0.58);
+        ctx.lineTo(w * 0.5, h * 0.62);
+        ctx.lineTo(w * 0.6, h * 0.56);
+        ctx.lineTo(w * 0.75, h * 0.69);
+        ctx.lineTo(w * 0.89, h * 0.6);
+        ctx.lineTo(w, h * 0.73);
+        ctx.lineTo(w, h);
+        ctx.lineTo(0, h);
+        ctx.closePath();
+        ctx.fill();
+
+        // Detailed High Bastion Citadel Spires, Battlements & Lit Windows
+        const spires = [
+          { x: w * 0.445, w: 22, h: 0.22 },
+          { x: w * 0.5, w: 32, h: 0.30 },
+          { x: w * 0.555, w: 24, h: 0.24 }
+        ];
+        for (const sp of spires) {
+          const baseTop = h * (0.68 - sp.h);
+          const towerGrad = ctx.createLinearGradient(sp.x - sp.w * 0.5, baseTop, sp.x + sp.w * 0.5, baseTop);
+          towerGrad.addColorStop(0, '#1e1b26');
+          towerGrad.addColorStop(0.5, '#110e17');
+          towerGrad.addColorStop(1, '#08060c');
+          ctx.fillStyle = towerGrad;
+          ctx.fillRect(sp.x - sp.w * 0.5, baseTop, sp.w, h * sp.h);
+
+          // Gothic spire roof
           ctx.beginPath();
-          ctx.moveTo(tx - 15, h * (0.68 - th));
-          ctx.lineTo(tx, h * (0.61 - th));
-          ctx.lineTo(tx + 15, h * (0.68 - th));
+          ctx.moveTo(sp.x - sp.w * 0.68, baseTop);
+          ctx.lineTo(sp.x, baseTop - h * 0.085);
+          ctx.lineTo(sp.x + sp.w * 0.68, baseTop);
           ctx.closePath();
           ctx.fill();
+
+          // Warm amber slit windows inside citadel towers
+          ctx.fillStyle = 'rgba(251, 191, 36, 0.75)';
+          for (let wy = baseTop + 16; wy < h * 0.63; wy += 24) {
+            ctx.fillRect(sp.x - 1.5, wy, 3, 7);
+          }
         }
 
-        // Foreground rocky ridge & planted greatsword silhouette
-        ctx.fillStyle = '#080609';
+        // Warm ember ground-haze rising from the lower valley
+        const emberHaze = ctx.createLinearGradient(0, h * 0.68, 0, h);
+        emberHaze.addColorStop(0, 'rgba(180, 83, 9, 0)');
+        emberHaze.addColorStop(0.6, 'rgba(124, 45, 18, 0.16)');
+        emberHaze.addColorStop(1, 'rgba(12, 8, 10, 0.92)');
+        ctx.fillStyle = emberHaze;
+        ctx.fillRect(0, h * 0.68, w, h * 0.32);
+
+        // Foreground rocky outcrop with stone relief & rim lighting
+        const fgGrad = ctx.createLinearGradient(0, h * 0.8, 0, h);
+        fgGrad.addColorStop(0, '#141117');
+        fgGrad.addColorStop(0.35, '#0b090d');
+        fgGrad.addColorStop(1, '#050407');
+        ctx.fillStyle = fgGrad;
         ctx.beginPath();
         ctx.moveTo(0, h * 0.86);
         ctx.quadraticCurveTo(w * 0.25, h * 0.8, w * 0.5, h * 0.85);
@@ -6026,44 +6381,18 @@
         ctx.closePath();
         ctx.fill();
 
+        ctx.strokeStyle = 'rgba(245, 158, 11, 0.22)';
+        ctx.lineWidth = 1.5;
+        ctx.stroke();
+
         // Render the actual in-game articulated warrior character(s) on opening & title screens
         const previewCls = CLASSES[state.selectedClass] || CLASSES.knight;
         const previewArmor = ARMORS[previewCls.startArmor] || ARMORS.knight_plate;
         const previewWpn = WEAPONS[previewCls.startWeapon] || WEAPONS.knight_greatsword;
 
         if (state.openingScreenActive) {
-          const companionSpecs = [
-            { cls: CLASSES.barbarian, x: w * 0.44, y: h * 0.67, scale: 2.35, angle: -0.25 },
-            { cls: CLASSES.reaper, x: w * 0.82, y: h * 0.66, scale: 2.35, angle: -2.75 },
-            { cls: CLASSES.wizard, x: w * 0.52, y: h * 0.56, scale: 1.95, angle: 0.25 }
-          ];
-
-          for (const comp of companionSpecs) {
-            const cArmor = ARMORS[comp.cls.startArmor] || ARMORS.ashwanderer_tunic;
-            const cWpn = WEAPONS[comp.cls.startWeapon] || WEAPONS.cinder_greatsword;
-            ctx.save();
-            ctx.translate(comp.x, comp.y);
-            ctx.scale(comp.scale, comp.scale);
-            drawArticulatedWarrior({
-              x: 0,
-              y: 0,
-              radius: 18,
-              angle: comp.angle + Math.sin(timeSec * 0.9 + comp.x) * 0.12,
-              armorColor: cArmor.armorColor,
-              trimColor: cArmor.trimColor,
-              plateColor: cArmor.plateColor || cArmor.armorColor,
-              armorStyle: cArmor.armorStyle || 'brigandine',
-              weaponColor: cWpn.color,
-              weaponStyle: cWpn.style,
-              bladeColor: cWpn.bladeColor,
-              haftColor: cWpn.haftColor,
-              isPlayer: true
-            });
-            ctx.restore();
-          }
-
-          const heroX = w * 0.64;
-          const heroY = h * 0.65;
+          const heroX = w * 0.5;
+          const heroY = h * 0.52;
           const heroScale = 3.25;
 
           const heroAura = ctx.createRadialGradient(heroX, heroY, 8, heroX, heroY, 75 * heroScale);
@@ -6082,7 +6411,7 @@
             x: 0,
             y: 0,
             radius: 18,
-            angle: Math.PI * 0.5 + Math.sin(timeSec * 0.8) * 0.08,
+            angle: Math.PI * 0.5,
             armorColor: previewArmor.armorColor,
             trimColor: previewArmor.trimColor,
             plateColor: previewArmor.plateColor || previewArmor.armorColor,
@@ -6092,71 +6421,80 @@
             bladeColor: previewWpn.bladeColor,
             haftColor: previewWpn.haftColor,
             isPlayer: true,
-            attacking: false
-          });
-          ctx.restore();
-        } else {
-          const previewX = w * 0.5;
-          const previewY = h * 0.84;
-          const previewScale = 2.15;
-
-          const heroAura = ctx.createRadialGradient(previewX, previewY, 8, previewX, previewY, 75 * previewScale);
-          heroAura.addColorStop(0, 'rgba(245, 158, 11, 0.28)');
-          heroAura.addColorStop(0.55, 'rgba(185, 28, 28, 0.14)');
-          heroAura.addColorStop(1, 'rgba(0, 0, 0, 0)');
-          ctx.fillStyle = heroAura;
-          ctx.beginPath();
-          ctx.arc(previewX, previewY, 75 * previewScale, 0, Math.PI * 2);
-          ctx.fill();
-
-          ctx.save();
-          ctx.translate(previewX, previewY);
-          ctx.scale(previewScale, previewScale);
-          drawArticulatedWarrior({
-            x: 0,
-            y: 0,
-            radius: 18,
-            angle: Math.sin(timeSec * 0.7) * 0.18 - 0.15,
-            armorColor: previewArmor.armorColor,
-            trimColor: previewArmor.trimColor,
-            plateColor: previewArmor.plateColor || previewArmor.armorColor,
-            armorStyle: previewArmor.armorStyle || 'brigandine',
-            weaponColor: previewWpn.color,
-            weaponStyle: previewWpn.style,
-            bladeColor: previewWpn.bladeColor,
-            haftColor: previewWpn.haftColor,
-            isPlayer: true
+            attacking: false,
+            attackProgress: 0,
+            attackType: 'light',
+            staticPose: true
           });
           ctx.restore();
         }
 
+        // Carved Ashlar Stone Pillars with Iron Brazier Bowls & Realistic Flame Plumes
         const pillars = [
-          { x: w * 0.08, baseY: h * 0.94, pw: 28, ph: 118 },
-          { x: w * 0.92, baseY: h * 0.94, pw: 28, ph: 118 }
+          { x: w * 0.08, baseY: h * 0.94, pw: 34, ph: 128 },
+          { x: w * 0.92, baseY: h * 0.94, pw: 34, ph: 128 }
         ];
         for (const pil of pillars) {
-          ctx.fillStyle = '#151017';
-          ctx.strokeStyle = 'rgba(212, 175, 55, 0.28)';
+          const pxLeft = pil.x - pil.pw * 0.5;
+          const pyTop = pil.baseY - pil.ph;
+          const stoneGrad = ctx.createLinearGradient(pxLeft, pyTop, pxLeft + pil.pw, pyTop);
+          stoneGrad.addColorStop(0, '#27222c');
+          stoneGrad.addColorStop(0.45, '#19151d');
+          stoneGrad.addColorStop(1, '#0d0b10');
+          ctx.fillStyle = stoneGrad;
+          ctx.strokeStyle = 'rgba(212, 175, 55, 0.32)';
           ctx.lineWidth = 1.5;
-          ctx.fillRect(pil.x - pil.pw * 0.5, pil.baseY - pil.ph, pil.pw, pil.ph);
-          ctx.strokeRect(pil.x - pil.pw * 0.5, pil.baseY - pil.ph, pil.pw, pil.ph);
+          ctx.fillRect(pxLeft, pyTop, pil.pw, pil.ph);
+          ctx.strokeRect(pxLeft, pyTop, pil.pw, pil.ph);
 
-          const flick = 1 + Math.sin(timeSec * 8.2 + pil.x) * 0.16;
-          const bGrad = ctx.createRadialGradient(pil.x, pil.baseY - pil.ph - 8, 2, pil.x, pil.baseY - pil.ph - 8, 42 * flick);
-          bGrad.addColorStop(0, 'rgba(254, 240, 138, 0.95)');
-          bGrad.addColorStop(0.5, 'rgba(245, 158, 11, 0.38)');
+          // Stone block courses & carved capital
+          ctx.strokeStyle = 'rgba(0, 0, 0, 0.55)';
+          for (let sy = pyTop + 22; sy < pil.baseY; sy += 24) {
+            ctx.beginPath();
+            ctx.moveTo(pxLeft + 2, sy);
+            ctx.lineTo(pxLeft + pil.pw - 2, sy);
+            ctx.stroke();
+          }
+          ctx.fillStyle = '#29232e';
+          ctx.fillRect(pxLeft - 5, pyTop - 6, pil.pw + 10, 8);
+          ctx.strokeStyle = 'rgba(212, 175, 55, 0.35)';
+          ctx.strokeRect(pxLeft - 5, pyTop - 6, pil.pw + 10, 8);
+
+          // Iron brazier bowl
+          ctx.fillStyle = '#18181b';
+          ctx.beginPath();
+          ctx.moveTo(pil.x - 14, pyTop - 6);
+          ctx.lineTo(pil.x + 14, pyTop - 6);
+          ctx.lineTo(pil.x + 9, pyTop - 15);
+          ctx.lineTo(pil.x - 9, pyTop - 15);
+          ctx.closePath();
+          ctx.fill();
+
+          const flick = isStillOpening ? 1 : 1 + Math.sin(timeSec * 8.2 + pil.x) * 0.16;
+          const bGrad = ctx.createRadialGradient(pil.x, pyTop - 22, 2, pil.x, pyTop - 22, 54 * flick);
+          bGrad.addColorStop(0, 'rgba(255, 251, 235, 0.98)');
+          bGrad.addColorStop(0.28, 'rgba(251, 191, 36, 0.72)');
+          bGrad.addColorStop(0.62, 'rgba(234, 88, 12, 0.28)');
           bGrad.addColorStop(1, 'rgba(245, 158, 11, 0)');
           ctx.fillStyle = bGrad;
           ctx.beginPath();
-          ctx.arc(pil.x, pil.baseY - pil.ph - 8, 42 * flick, 0, Math.PI * 2);
+          ctx.arc(pil.x, pyTop - 22, 54 * flick, 0, Math.PI * 2);
           ctx.fill();
         }
 
+        // Drifting embers & faint smoke wisps
         for (const em of state.embers) {
-          ctx.fillStyle = `rgba(251, 191, 36, ${em.alpha * 0.72})`;
-          ctx.beginPath();
-          ctx.arc(em.x, em.y, em.size, 0, Math.PI * 2);
-          ctx.fill();
+          if (em.isSmoke) {
+            ctx.fillStyle = `rgba(148, 163, 184, ${em.alpha * 0.08})`;
+            ctx.beginPath();
+            ctx.arc(em.x, em.y, em.size * 5.5, 0, Math.PI * 2);
+            ctx.fill();
+          } else {
+            ctx.fillStyle = `rgba(251, 191, 36, ${em.alpha * 0.8})`;
+            ctx.beginPath();
+            ctx.arc(em.x, em.y, em.size, 0, Math.PI * 2);
+            ctx.fill();
+          }
         }
         return;
       }
@@ -6204,9 +6542,9 @@
           const nearBreak = Math.hypot(p.x - breakSpotX, p.y - breakSpotY) <= 125;
           const flick = 1 + Math.sin(timeSec * 8.4) * 0.14;
           const wGlow = ctx.createRadialGradient(breakSpotX, breakSpotY, 4, breakSpotX, breakSpotY, 48 * flick);
-          wGlow.addColorStop(0, 'rgba(254, 240, 138, 0.85)');
-          wGlow.addColorStop(0.5, 'rgba(245, 158, 11, 0.28)');
-          wGlow.addColorStop(1, 'rgba(245, 158, 11, 0)');
+          wGlow.addColorStop(0, 'rgba(187, 247, 208, 0.96)');
+          wGlow.addColorStop(0.45, 'rgba(34, 197, 94, 0.52)');
+          wGlow.addColorStop(1, 'rgba(21, 128, 61, 0)');
           ctx.fillStyle = wGlow;
           ctx.beginPath();
           ctx.arc(breakSpotX, breakSpotY, 48 * flick, 0, Math.PI * 2);
@@ -6267,54 +6605,7 @@
       ctx.lineWidth = 4;
       ctx.strokeRect(36, 84, drawWorldW - 72, drawWorldH - 120);
 
-      if (isTopRightTerminalAvailable()) {
-        const topRightTerm = getTopRightTerminal();
-        const nearTopRightTerm = Math.hypot(state.player.x - topRightTerm.x, state.player.y - topRightTerm.y) <= 125;
-        const termPulse = 1 + Math.sin(timeSec * 4.2) * 0.12;
-
-        ctx.save();
-        ctx.translate(topRightTerm.x, topRightTerm.y);
-
-        const termGlow = ctx.createRadialGradient(0, 0, 4, 0, 0, 52 * termPulse);
-        termGlow.addColorStop(0, 'rgba(103, 232, 249, 0.45)');
-        termGlow.addColorStop(0.55, 'rgba(251, 191, 36, 0.22)');
-        termGlow.addColorStop(1, 'rgba(251, 191, 36, 0)');
-        ctx.fillStyle = termGlow;
-        ctx.beginPath();
-        ctx.arc(0, 0, 52 * termPulse, 0, Math.PI * 2);
-        ctx.fill();
-
-        ctx.fillStyle = '#1e293b';
-        ctx.strokeStyle = nearTopRightTerm ? '#67e8f9' : '#fbbf24';
-        ctx.lineWidth = 2.5;
-        ctx.beginPath();
-        ctx.roundRect(-18, -22, 36, 44, 7);
-        ctx.fill();
-        ctx.stroke();
-
-        ctx.fillStyle = '#0f172a';
-        ctx.fillRect(-11, -15, 22, 16);
-
-        ctx.fillStyle = nearTopRightTerm ? '#67e8f9' : '#fbbf24';
-        ctx.beginPath();
-        ctx.moveTo(0, -12);
-        ctx.lineTo(6, -7);
-        ctx.lineTo(0, -2);
-        ctx.lineTo(-6, -7);
-        ctx.closePath();
-        ctx.fill();
-
-        ctx.fillStyle = nearTopRightTerm ? '#67e8f9' : '#fde68a';
-        ctx.font = 'bold 12px Inter, sans-serif';
-        ctx.textAlign = 'center';
-        const terminalStatusText = state.topRightTerminalUnlocked
-          ? (nearTopRightTerm ? 'WAYSTONE TERMINAL [E] — Open' : 'WAYSTONE TERMINAL')
-          : (nearTopRightTerm ? 'WAYSTONE TERMINAL [E] — Passcode Required' : 'WAYSTONE TERMINAL [LOCKED]');
-        ctx.fillText(terminalStatusText, 0, -32);
-        ctx.restore();
-      }
-
-      for (let mx = 72; mx < WORLD_WIDTH - 72; mx += 96) {
+      for (let mx = 72; mx < drawWorldW - 72; mx += 96) {
         ctx.fillStyle = '#27272a';
         ctx.fillRect(mx, 34, 42, 24);
         ctx.strokeStyle = 'rgba(212, 175, 55, 0.22)';
@@ -6422,9 +6713,9 @@
           ctx.arc(bx, by, 14, 0, Math.PI * 2);
           ctx.fill();
           const fGrad = ctx.createRadialGradient(bx, by, 2, bx, by, 26 * flick);
-          fGrad.addColorStop(0, 'rgba(224, 242, 254, 0.95)');
-          fGrad.addColorStop(0.5, 'rgba(56, 189, 248, 0.42)');
-          fGrad.addColorStop(1, 'rgba(37, 99, 235, 0)');
+          fGrad.addColorStop(0, 'rgba(254, 249, 195, 0.98)');
+          fGrad.addColorStop(0.5, 'rgba(251, 191, 36, 0.65)');
+          fGrad.addColorStop(1, 'rgba(234, 88, 12, 0)');
           ctx.fillStyle = fGrad;
           ctx.beginPath();
           ctx.arc(bx, by, 26 * flick, 0, Math.PI * 2);
@@ -6632,9 +6923,9 @@
 
           const flick = 1 + Math.sin(timeSec * 8.5 + px) * 0.16;
           const tGlow = ctx.createRadialGradient(px, 104, 3, px, 104, 42 * flick);
-          tGlow.addColorStop(0, 'rgba(224, 242, 254, 0.92)');
-          tGlow.addColorStop(0.5, 'rgba(56, 189, 248, 0.4)');
-          tGlow.addColorStop(1, 'rgba(37, 99, 235, 0)');
+          tGlow.addColorStop(0, 'rgba(243, 232, 255, 0.98)');
+          tGlow.addColorStop(0.45, 'rgba(168, 85, 247, 0.65)');
+          tGlow.addColorStop(1, 'rgba(107, 33, 168, 0)');
           ctx.fillStyle = tGlow;
           ctx.beginPath();
           ctx.arc(px, 104, 42 * flick, 0, Math.PI * 2);
@@ -6730,644 +7021,149 @@
       }
 
       if (state.realmIndex === -3) {
-        const meadowGrad = ctx.createLinearGradient(36, 84, WORLD_WIDTH - 36, WORLD_HEIGHT - 36);
-        meadowGrad.addColorStop(0, '#233b24');
-        meadowGrad.addColorStop(0.5, '#2b4729');
-        meadowGrad.addColorStop(1, '#1f3620');
-        ctx.fillStyle = meadowGrad;
-        ctx.fillRect(36, 84, WORLD_WIDTH - 72, WORLD_HEIGHT - 120);
+        const pillar = getVillageRebuildPillar();
+        const nearPillar = Math.hypot(state.player.x - pillar.x, state.player.y - pillar.y) <= 125;
 
-        for (let g = 0; g < 46; g++) {
-          const gx = 90 + ((g * 389) % (WORLD_WIDTH - 180));
-          const gy = 130 + ((g * 263) % (WORLD_HEIGHT - 220));
-          const gr = 65 + (g % 4) * 28;
-          const gPatch = ctx.createRadialGradient(gx, gy, 6, gx, gy, gr);
-          gPatch.addColorStop(0, g % 2 === 0 ? 'rgba(74, 124, 62, 0.34)' : 'rgba(101, 163, 13, 0.18)');
-          gPatch.addColorStop(1, 'rgba(35, 59, 36, 0)');
-          ctx.fillStyle = gPatch;
+        if (hasRebuiltVillageProject('stone_road_square')) {
+          ctx.fillStyle = '#575044';
+          ctx.fillRect(465, 240, 110, 920);
+          ctx.fillRect(240, 545, 720, 68);
+          ctx.fillStyle = '#6b6254';
+          ctx.strokeStyle = 'rgba(253, 230, 138, 0.22)';
+          ctx.lineWidth = 2;
           ctx.beginPath();
-          ctx.arc(gx, gy, gr, 0, Math.PI * 2);
+          ctx.arc(520, 578, 86, 0, Math.PI * 2);
           ctx.fill();
+          ctx.stroke();
         }
 
-        const wheatFields = [
-          { x: 1120, y: 200, w: 620, h: 460 },
-          { x: 1800, y: 200, w: 660, h: 460 },
-          { x: 1120, y: 740, w: 620, h: 610 },
-          { x: 1800, y: 740, w: 660, h: 610 }
-        ];
-
-        for (let fIdx = 0; fIdx < wheatFields.length; fIdx++) {
-          const wf = wheatFields[fIdx];
-          ctx.fillStyle = '#4a3520';
-          ctx.fillRect(wf.x, wf.y, wf.w, wf.h);
-
-          ctx.fillStyle = '#382616';
-          for (let ry = wf.y + 18; ry < wf.y + wf.h - 14; ry += 32) {
-            ctx.fillRect(wf.x + 12, ry, wf.w - 24, 10);
-          }
-
-          for (let wy = wf.y + 22; wy < wf.y + wf.h - 12; wy += 32) {
-            for (let wx = wf.x + 18; wx < wf.x + wf.w - 14; wx += 22) {
-              const sway = Math.sin(timeSec * 2.4 + wx * 0.03 + wy * 0.02 + fIdx) * 4.5;
-              ctx.strokeStyle = '#ca8a04';
-              ctx.lineWidth = 2;
+        if (hasRebuiltVillageProject('orchard_fields')) {
+          const fields = [
+            { x: 240, y: 900, w: 170, h: 120 },
+            { x: 650, y: 900, w: 170, h: 120 }
+          ];
+          for (const f of fields) {
+            ctx.fillStyle = '#5c3d1e';
+            ctx.strokeStyle = '#d97706';
+            ctx.lineWidth = 2;
+            ctx.fillRect(f.x, f.y, f.w, f.h);
+            ctx.strokeRect(f.x, f.y, f.w, f.h);
+            ctx.strokeStyle = '#fbbf24';
+            ctx.lineWidth = 2;
+            for (let wy = f.y + 14; wy < f.y + f.h - 8; wy += 16) {
+              const sway = Math.sin(timeSec * 2.4 + wy) * 3;
               ctx.beginPath();
-              ctx.moveTo(wx, wy + 6);
-              ctx.quadraticCurveTo(wx + sway * 0.5, wy - 4, wx + sway, wy - 13);
-              ctx.stroke();
-
-              ctx.fillStyle = (wx + wy) % 3 === 0 ? '#fde047' : '#f59e0b';
-              ctx.beginPath();
-              ctx.ellipse(wx + sway, wy - 14, 2.5, 5.2, sway * 0.08, 0, Math.PI * 2);
-              ctx.fill();
-            }
-          }
-
-          ctx.strokeStyle = '#78350f';
-          ctx.lineWidth = 3;
-          ctx.strokeRect(wf.x, wf.y, wf.w, wf.h);
-          ctx.fillStyle = '#92400e';
-          for (let px = wf.x; px <= wf.x + wf.w; px += 62) {
-            ctx.fillRect(px - 3, wf.y - 3, 6, 6);
-            ctx.fillRect(px - 3, wf.y + wf.h - 3, 6, 6);
-          }
-          for (let py = wf.y; py <= wf.y + wf.h; py += 62) {
-            ctx.fillRect(wf.x - 3, py - 3, 6, 6);
-            ctx.fillRect(wf.x + wf.w - 3, py - 3, 6, 6);
-          }
-
-          const scX = wf.x + wf.w * 0.5;
-          const scY = wf.y + wf.h * 0.5;
-          const scSway = Math.sin(timeSec * 1.9 + fIdx * 1.7) * 0.055;
-          const sleeveFlutter = Math.sin(timeSec * 4.2 + fIdx * 2.1) * 2.4;
-
-          ctx.save();
-          ctx.translate(scX, scY);
-
-          ctx.fillStyle = 'rgba(0, 0, 0, 0.38)';
-          ctx.beginPath();
-          ctx.ellipse(9, 26, 26, 10, 0.12, 0, Math.PI * 2);
-          ctx.fill();
-
-          ctx.fillStyle = '#362312';
-          ctx.strokeStyle = '#24160b';
-          ctx.lineWidth = 1.4;
-          ctx.beginPath();
-          ctx.ellipse(0, 24, 13, 5.5, 0, 0, Math.PI * 2);
-          ctx.fill();
-          ctx.stroke();
-
-          ctx.rotate(scSway);
-
-          ctx.strokeStyle = '#3d2514';
-          ctx.lineWidth = 6.5;
-          ctx.lineCap = 'round';
-          ctx.beginPath();
-          ctx.moveTo(0, 24);
-          ctx.lineTo(0, -32);
-          ctx.moveTo(-28, -11);
-          ctx.lineTo(28, -11);
-          ctx.stroke();
-
-          ctx.strokeStyle = '#6b4423';
-          ctx.lineWidth = 2.4;
-          ctx.beginPath();
-          ctx.moveTo(-1, 22);
-          ctx.lineTo(-1, -30);
-          ctx.moveTo(-26, -12);
-          ctx.lineTo(26, -12);
-          ctx.stroke();
-
-          ctx.strokeStyle = '#d6b38a';
-          ctx.lineWidth = 1.6;
-          ctx.beginPath();
-          ctx.moveTo(-4, -15);
-          ctx.lineTo(4, -7);
-          ctx.moveTo(4, -15);
-          ctx.lineTo(-4, -7);
-          ctx.stroke();
-
-          ctx.strokeStyle = '#eab308';
-          ctx.lineWidth = 1.8;
-          for (const [bx, by, dirX, dirY] of [
-            [-27, -11, -1, 0.2],
-            [27, -11, 1, 0.2],
-            [-8, 15, -0.35, 1],
-            [0, 16, 0, 1],
-            [8, 15, 0.35, 1]
-          ]) {
-            for (let s = -2; s <= 2; s++) {
-              ctx.beginPath();
-              ctx.moveTo(bx, by);
-              ctx.lineTo(
-                bx + dirX * (8 + Math.abs(s)) + s * 1.6,
-                by + dirY * (8 + Math.abs(s)) + Math.abs(s) * 1.2
-              );
+              ctx.moveTo(f.x + 12, wy);
+              ctx.quadraticCurveTo(f.x + f.w * 0.5 + sway, wy - 4, f.x + f.w - 12, wy);
               ctx.stroke();
             }
           }
 
-          const coatMain = fIdx % 2 === 0 ? '#7f1d1d' : '#1e3a5f';
-          const coatShadow = fIdx % 2 === 0 ? '#450a0a' : '#0f172a';
-          ctx.fillStyle = coatMain;
-          ctx.strokeStyle = '#1c120c';
-          ctx.lineWidth = 1.6;
-          ctx.beginPath();
-          ctx.moveTo(-26, -15);
-          ctx.lineTo(-14, -17);
-          ctx.lineTo(0, -14);
-          ctx.lineTo(14, -17);
-          ctx.lineTo(26, -15);
-          ctx.lineTo(25, -4 + sleeveFlutter * 0.5);
-          ctx.lineTo(14, -5);
-          ctx.lineTo(16, 15);
-          ctx.lineTo(7, 13);
-          ctx.lineTo(1, 17);
-          ctx.lineTo(-6, 13);
-          ctx.lineTo(-15, 16);
-          ctx.lineTo(-14, -5);
-          ctx.lineTo(-25, -4 - sleeveFlutter * 0.5);
-          ctx.closePath();
-          ctx.fill();
-          ctx.stroke();
-
-          ctx.strokeStyle = coatShadow;
-          ctx.lineWidth = 1.5;
-          ctx.beginPath();
-          ctx.moveTo(0, -13);
-          ctx.lineTo(0, 15);
-          ctx.moveTo(-7, -10);
-          ctx.lineTo(-9, 13);
-          ctx.moveTo(7, -10);
-          ctx.lineTo(9, 13);
-          ctx.stroke();
-
-          ctx.strokeStyle = '#c29b61';
-          ctx.lineWidth = 2.4;
-          ctx.beginPath();
-          ctx.moveTo(-14, 3);
-          ctx.quadraticCurveTo(0, 5.5, 14, 3);
-          ctx.stroke();
-          ctx.lineWidth = 1.6;
-          ctx.beginPath();
-          ctx.moveTo(5, 4);
-          ctx.lineTo(7 + sleeveFlutter * 0.3, 12);
-          ctx.stroke();
-
-          ctx.fillStyle = '#a18058';
-          ctx.strokeStyle = '#29180d';
-          ctx.lineWidth = 1;
-          ctx.fillRect(-11, -7, 7, 6);
-          ctx.strokeRect(-11, -7, 7, 6);
-
-          ctx.fillStyle = '#c7a474';
-          ctx.strokeStyle = '#3b2514';
-          ctx.lineWidth = 1.6;
-          ctx.beginPath();
-          ctx.ellipse(0, -24, 8.5, 9.5, 0, 0, Math.PI * 2);
-          ctx.fill();
-          ctx.stroke();
-
-          ctx.fillStyle = 'rgba(60, 36, 16, 0.22)';
-          ctx.beginPath();
-          ctx.arc(2.5, -23, 6.5, -Math.PI * 0.45, Math.PI * 0.45);
-          ctx.fill();
-
-          ctx.fillStyle = '#1c120c';
-          ctx.beginPath();
-          ctx.arc(-3.2, -25, 1.3, 0, Math.PI * 2);
-          ctx.arc(3.2, -24.5, 1.3, 0, Math.PI * 2);
-          ctx.fill();
-
-          ctx.strokeStyle = '#29180d';
-          ctx.lineWidth = 1.1;
-          ctx.beginPath();
-          ctx.moveTo(-3.5, -20.5);
-          ctx.quadraticCurveTo(0, -18.5, 3.5, -20.5);
-          ctx.stroke();
-
-          ctx.strokeStyle = '#78350f';
-          ctx.lineWidth = 2;
-          ctx.beginPath();
-          ctx.moveTo(-6, -15.5);
-          ctx.lineTo(6, -15.5);
-          ctx.stroke();
-
-          ctx.fillStyle = '#6b4226';
-          ctx.strokeStyle = '#29180d';
-          ctx.lineWidth = 1.5;
-          ctx.beginPath();
-          ctx.ellipse(0, -30, 18.5, 5.2, -0.07, 0, Math.PI * 2);
-          ctx.fill();
-          ctx.stroke();
-
-          ctx.fillStyle = 'rgba(28, 18, 12, 0.35)';
-          ctx.beginPath();
-          ctx.ellipse(0, -29.5, 13, 3.2, -0.07, 0, Math.PI * 2);
-          ctx.fill();
-
-          ctx.fillStyle = '#7c4d2b';
-          ctx.beginPath();
-          ctx.moveTo(-9, -30);
-          ctx.lineTo(-6.5, -41.5);
-          ctx.quadraticCurveTo(0, -39.5, 6.5, -41);
-          ctx.lineTo(9, -30);
-          ctx.closePath();
-          ctx.fill();
-          ctx.stroke();
-
-          ctx.fillStyle = '#29180d';
-          ctx.fillRect(-8.2, -33.2, 16.4, 2.6);
-
-          ctx.restore();
-        }
-
-        ctx.fillStyle = '#6b533b';
-        ctx.fillRect(486, 240, 68, 960);
-        ctx.fillRect(340, 600, 580, 52);
-        ctx.fillRect(340, 960, 420, 48);
-
-        const cottages = getVillageCottages();
-
-        for (let cIdx = 0; cIdx < cottages.length; cIdx++) {
-          const cot = cottages[cIdx];
-          const roofSplitY = cot.y + cot.h * 0.62;
-          const nearDoor = Math.hypot(state.player.x - cot.doorX, state.player.y - cot.doorY) <= 95;
-
-          ctx.save();
-
-          ctx.fillStyle = 'rgba(0, 0, 0, 0.42)';
-          ctx.beginPath();
-          ctx.roundRect(cot.x - 4, cot.y + 8, cot.w + 18, cot.h + 12, 8);
-          ctx.fill();
-
-          ctx.fillStyle = '#57534e';
-          ctx.strokeStyle = '#292524';
-          ctx.lineWidth = 1.5;
-          ctx.fillRect(cot.doorX - 24, cot.y + cot.h - 2, 48, 22);
-          ctx.strokeRect(cot.doorX - 24, cot.y + cot.h - 2, 48, 22);
-          ctx.fillStyle = '#78716c';
-          ctx.fillRect(cot.doorX - 20, cot.y + cot.h + 18, 40, 12);
-
-          ctx.fillStyle = '#d6cbb8';
-          ctx.strokeStyle = '#29180d';
-          ctx.lineWidth = 2;
-          ctx.fillRect(cot.x, roofSplitY - 6, cot.w, cot.h - (roofSplitY - cot.y) + 6);
-          ctx.strokeRect(cot.x, roofSplitY - 6, cot.w, cot.h - (roofSplitY - cot.y) + 6);
-
-          ctx.fillStyle = '#57534e';
-          ctx.fillRect(cot.x, cot.y + cot.h - 11, cot.w, 11);
-          ctx.strokeStyle = '#1c1917';
-          ctx.lineWidth = 1.2;
-          for (let sx = cot.x + 14; sx < cot.x + cot.w - 6; sx += 16) {
+          const trees = [
+            [210, 340],
+            [860, 340],
+            [210, 860],
+            [860, 860]
+          ];
+          for (const [tx, ty] of trees) {
+            ctx.fillStyle = 'rgba(0, 0, 0, 0.35)';
             ctx.beginPath();
-            ctx.moveTo(sx, cot.y + cot.h - 11);
-            ctx.lineTo(sx, cot.y + cot.h);
-            ctx.stroke();
-          }
-
-          ctx.strokeStyle = '#3b2314';
-          ctx.lineWidth = 3.5;
-          ctx.strokeRect(cot.x + 2, roofSplitY - 4, cot.w - 4, cot.h - (roofSplitY - cot.y) - 6);
-          ctx.beginPath();
-          ctx.moveTo(cot.x + 26, roofSplitY - 4);
-          ctx.lineTo(cot.x + 26, cot.y + cot.h - 11);
-          ctx.moveTo(cot.x + cot.w - 26, roofSplitY - 4);
-          ctx.lineTo(cot.x + cot.w - 26, cot.y + cot.h - 11);
-          ctx.moveTo(cot.x + 4, cot.y + cot.h - 12);
-          ctx.lineTo(cot.x + 26, roofSplitY - 2);
-          ctx.moveTo(cot.x + cot.w - 4, cot.y + cot.h - 12);
-          ctx.lineTo(cot.x + cot.w - 26, roofSplitY - 2);
-          ctx.stroke();
-
-          const winY = roofSplitY + 8;
-          const winOffsets = [cot.x + 36, cot.x + cot.w - 62];
-          for (let wIdx = 0; wIdx < winOffsets.length; wIdx++) {
-            const wx = winOffsets[wIdx];
-            const winGlow = ctx.createRadialGradient(wx + 13, winY + 11, 2, wx + 13, winY + 11, 24);
-            winGlow.addColorStop(0, 'rgba(253, 224, 71, 0.55)');
-            winGlow.addColorStop(1, 'rgba(253, 224, 71, 0)');
-            ctx.fillStyle = winGlow;
-            ctx.beginPath();
-            ctx.arc(wx + 13, winY + 11, 24, 0, Math.PI * 2);
+            ctx.ellipse(tx + 5, ty + 14, 28, 13, 0, 0, Math.PI * 2);
             ctx.fill();
-
             ctx.fillStyle = '#4a2e1b';
-            ctx.fillRect(wx - 5, winY, 5, 22);
-            ctx.fillRect(wx + 26, winY, 5, 22);
-
-            ctx.fillStyle = '#fef08a';
-            ctx.strokeStyle = '#29180d';
-            ctx.lineWidth = 1.8;
-            ctx.fillRect(wx, winY, 26, 22);
-            ctx.strokeRect(wx, winY, 26, 22);
-
-            ctx.beginPath();
-            ctx.moveTo(wx + 13, winY);
-            ctx.lineTo(wx + 13, winY + 22);
-            ctx.moveTo(wx, winY + 11);
-            ctx.lineTo(wx + 26, winY + 11);
-            ctx.stroke();
-
-            ctx.fillStyle = '#5c3a21';
-            ctx.fillRect(wx - 2, winY + 22, 30, 5);
-            ctx.fillStyle = (cIdx + wIdx) % 2 === 0 ? '#f43f5e' : '#fbbf24';
-            ctx.beginPath();
-            ctx.arc(wx + 5, winY + 21, 2.3, 0, Math.PI * 2);
-            ctx.arc(wx + 13, winY + 20.5, 2.5, 0, Math.PI * 2);
-            ctx.arc(wx + 21, winY + 21, 2.3, 0, Math.PI * 2);
-            ctx.fill();
-          }
-
-          const doorW = 30;
-          const doorH = 38;
-          const doorLeft = cot.doorX - doorW * 0.5;
-          const doorTop = cot.y + cot.h - doorH;
-          ctx.fillStyle = '#29180d';
-          ctx.fillRect(doorLeft - 3, doorTop - 3, doorW + 6, doorH + 3);
-
-          ctx.fillStyle = '#5c3419';
-          ctx.strokeStyle = '#1c1008';
-          ctx.lineWidth = 1.6;
-          ctx.beginPath();
-          ctx.roundRect(doorLeft, doorTop, doorW, doorH, [10, 10, 0, 0]);
-          ctx.fill();
-          ctx.stroke();
-
-          ctx.strokeStyle = '#3b200e';
-          ctx.lineWidth = 1.2;
-          ctx.beginPath();
-          ctx.moveTo(cot.doorX - 5, doorTop + 2);
-          ctx.lineTo(cot.doorX - 5, doorTop + doorH);
-          ctx.moveTo(cot.doorX + 5, doorTop + 2);
-          ctx.lineTo(cot.doorX + 5, doorTop + doorH);
-          ctx.stroke();
-
-          ctx.fillStyle = '#1f2937';
-          ctx.fillRect(doorLeft + 2, doorTop + 10, 11, 2.5);
-          ctx.fillRect(doorLeft + 2, doorTop + 26, 11, 2.5);
-
-          ctx.fillStyle = '#fbbf24';
-          ctx.beginPath();
-          ctx.arc(doorLeft + doorW - 6, doorTop + 21, 2.2, 0, Math.PI * 2);
-          ctx.fill();
-
-          const lanternFlick = 1 + Math.sin(timeSec * 7.5 + cIdx * 1.9) * 0.14;
-          const lGlow = ctx.createRadialGradient(doorLeft + doorW + 9, doorTop + 14, 1, doorLeft + doorW + 9, doorTop + 14, 18 * lanternFlick);
-          lGlow.addColorStop(0, 'rgba(254, 240, 138, 0.9)');
-          lGlow.addColorStop(1, 'rgba(245, 158, 11, 0)');
-          ctx.fillStyle = lGlow;
-          ctx.beginPath();
-          ctx.arc(doorLeft + doorW + 9, doorTop + 14, 18 * lanternFlick, 0, Math.PI * 2);
-          ctx.fill();
-
-          const roofOverhang = 8;
-          const roofTopY = cot.y - 6;
-          const roofBotY = roofSplitY;
-          const roofH = roofBotY - roofTopY;
-
-          ctx.fillStyle = 'rgba(0, 0, 0, 0.36)';
-          ctx.fillRect(cot.x - 4, roofBotY - 2, cot.w + 8, 7);
-
-          const roofGrad = ctx.createLinearGradient(0, roofTopY, 0, roofBotY);
-          roofGrad.addColorStop(0, '#9a3412');
-          roofGrad.addColorStop(0.5, cot.roof);
-          roofGrad.addColorStop(1, '#451a03');
-          ctx.fillStyle = roofGrad;
-          ctx.strokeStyle = '#29180d';
-          ctx.lineWidth = 2.2;
-          ctx.beginPath();
-          ctx.moveTo(cot.x + 6, roofTopY);
-          ctx.lineTo(cot.x + cot.w - 6, roofTopY);
-          ctx.lineTo(cot.x + cot.w + roofOverhang, roofBotY);
-          ctx.lineTo(cot.x - roofOverhang, roofBotY);
-          ctx.closePath();
-          ctx.fill();
-          ctx.stroke();
-
-          ctx.strokeStyle = 'rgba(28, 16, 8, 0.42)';
-          ctx.lineWidth = 1.3;
-          for (let sy = roofTopY + 12; sy < roofBotY - 4; sy += 11) {
-            const t = (sy - roofTopY) / roofH;
-            const leftEdge = (cot.x + 6) - t * (roofOverhang + 6);
-            const rightEdge = (cot.x + cot.w - 6) + t * (roofOverhang + 6);
-            ctx.beginPath();
-            ctx.moveTo(leftEdge + 2, sy);
-            ctx.lineTo(rightEdge - 2, sy);
-            ctx.stroke();
-
-            for (let shX = leftEdge + 12; shX < rightEdge - 8; shX += 16) {
-              ctx.beginPath();
-              ctx.moveTo(shX, sy);
-              ctx.lineTo(shX, sy + 11);
-              ctx.stroke();
-            }
-          }
-
-          ctx.strokeStyle = '#d6b38a';
-          ctx.lineWidth = 2.6;
-          ctx.beginPath();
-          ctx.moveTo(cot.x + 5, roofTopY);
-          ctx.lineTo(cot.x + cot.w - 5, roofTopY);
-          ctx.stroke();
-
-          const chimX = cIdx % 2 === 0 ? cot.x + cot.w - 38 : cot.x + 24;
-          const chimY = roofTopY - 10;
-          ctx.fillStyle = '#57534e';
-          ctx.strokeStyle = '#1c1917';
-          ctx.lineWidth = 1.6;
-          ctx.fillRect(chimX, chimY, 18, 26);
-          ctx.strokeRect(chimX, chimY, 18, 26);
-          ctx.fillStyle = '#78716c';
-          ctx.fillRect(chimX - 2, chimY - 3, 22, 5);
-          ctx.strokeRect(chimX - 2, chimY - 3, 22, 5);
-
-          for (let sm = 0; sm < 3; sm++) {
-            const smokePhase = (timeSec * 0.55 + sm * 0.33 + cIdx * 0.2) % 1;
-            const smX = chimX + 9 + Math.sin(timeSec * 1.8 + sm + cIdx) * (5 + smokePhase * 10);
-            const smY = chimY - 8 - smokePhase * 28;
-            ctx.fillStyle = `rgba(226, 232, 240, ${(1 - smokePhase) * 0.26})`;
-            ctx.beginPath();
-            ctx.arc(smX, smY, 4 + smokePhase * 6, 0, Math.PI * 2);
-            ctx.fill();
-          }
-
-          if (nearDoor) {
-            const residents = cottageOccupantsById[cot.id] || [];
-            const residentNames = residents.map((r) => r.name).join(' & ');
-            ctx.fillStyle = '#fbbf24';
-            ctx.font = 'bold 12px Inter, sans-serif';
-            ctx.textAlign = 'center';
-            ctx.fillText(`[E] Enter ${cot.name}`, cot.doorX, cot.y + cot.h + 44);
-            if (residentNames) {
-              ctx.fillStyle = '#fde68a';
-              ctx.font = '11px Inter, sans-serif';
-              ctx.fillText(`Inside: ${residentNames}`, cot.doorX, cot.y + cot.h + 59);
-            } else if (isVillageDaytime()) {
-              ctx.fillStyle = '#fde68a';
-              ctx.font = '11px Inter, sans-serif';
-              ctx.fillText('Out in the village for the day', cot.doorX, cot.y + cot.h + 59);
-            }
-          }
-
-          ctx.restore();
-        }
-
-        for (let ty = 115; ty <= WORLD_HEIGHT - 65; ty += 48) {
-          for (let tx = 75; tx <= WORLD_WIDTH - 75; tx += 52) {
-            const jx = tx + Math.sin(ty * 0.17 + tx * 0.05) * 14;
-            const jy = ty + Math.cos(tx * 0.13 + ty * 0.07) * 12;
-
-            const onMainPath = jx >= 478 && jx <= 562 && jy >= 232 && jy <= 1208;
-            const onMidPath = jx >= 332 && jx <= 928 && jy >= 592 && jy <= 660;
-            const onSouthPath = jx >= 332 && jx <= 768 && jy >= 952 && jy <= 1016;
-            if (onMainPath || onMidPath || onSouthPath) continue;
-
-            let insideCottage = false;
-            for (const cot of cottages) {
-              if (jx >= cot.x - 10 && jx <= cot.x + cot.w + 10 && jy >= cot.y - 10 && jy <= cot.y + cot.h + 10) {
-                insideCottage = true;
-                break;
-              }
-            }
-            if (insideCottage) continue;
-
-            let insideWheat = false;
-            for (const wf of wheatFields) {
-              if (jx >= wf.x - 10 && jx <= wf.x + wf.w + 10 && jy >= wf.y - 10 && jy <= wf.y + wf.h + 10) {
-                insideWheat = true;
-                break;
-              }
-            }
-            if (insideWheat) continue;
-
-            const tuftBreeze = Math.sin(timeSec * 2.2 + jx * 0.02 + jy * 0.02) * 3;
-            ctx.strokeStyle = (tx + ty) % 3 === 0 ? '#65a30d' : '#4d7c0f';
+            ctx.fillRect(tx - 6, ty - 6, 12, 22);
+            ctx.fillStyle = '#2d5a27';
+            ctx.strokeStyle = '#4ade80';
             ctx.lineWidth = 1.6;
             ctx.beginPath();
-            ctx.moveTo(jx - 4, jy + 3);
-            ctx.quadraticCurveTo(jx - 5 + tuftBreeze * 0.6, jy - 3, jx - 6 + tuftBreeze, jy - 8);
-            ctx.moveTo(jx, jy + 3);
-            ctx.quadraticCurveTo(jx + tuftBreeze * 0.6, jy - 4, jx + tuftBreeze, jy - 10);
-            ctx.moveTo(jx + 4, jy + 3);
-            ctx.quadraticCurveTo(jx + 5 + tuftBreeze * 0.6, jy - 3, jx + 6 + tuftBreeze, jy - 8);
+            ctx.arc(tx, ty - 16, 28, 0, Math.PI * 2);
+            ctx.fill();
             ctx.stroke();
           }
         }
 
-        const villageTrees = [
-          { x: 110, y: 145, r: 34, kind: 'oak' },
-          { x: 225, y: 138, r: 38, kind: 'pine' },
-          { x: 345, y: 148, r: 32, kind: 'oak' },
-          { x: 695, y: 144, r: 35, kind: 'oak' },
-          { x: 825, y: 136, r: 40, kind: 'pine' },
-          { x: 955, y: 146, r: 34, kind: 'oak' },
-          { x: 1085, y: 140, r: 36, kind: 'pine' },
-          { x: 1245, y: 138, r: 34, kind: 'oak' },
-          { x: 1410, y: 142, r: 38, kind: 'pine' },
-          { x: 1580, y: 136, r: 35, kind: 'oak' },
-          { x: 1755, y: 142, r: 37, kind: 'pine' },
-          { x: 1930, y: 138, r: 36, kind: 'oak' },
-          { x: 2110, y: 144, r: 39, kind: 'pine' },
-          { x: 2295, y: 138, r: 35, kind: 'oak' },
-          { x: 2475, y: 148, r: 38, kind: 'pine' },
-          { x: 98, y: 270, r: 36, kind: 'pine' },
-          { x: 106, y: 410, r: 38, kind: 'oak' },
-          { x: 96, y: 560, r: 34, kind: 'pine' },
-          { x: 104, y: 710, r: 36, kind: 'oak' },
-          { x: 96, y: 865, r: 39, kind: 'pine' },
-          { x: 108, y: 1020, r: 35, kind: 'oak' },
-          { x: 98, y: 1175, r: 37, kind: 'pine' },
-          { x: 106, y: 1330, r: 38, kind: 'oak' },
-          { x: 2515, y: 275, r: 36, kind: 'oak' },
-          { x: 2520, y: 435, r: 39, kind: 'pine' },
-          { x: 2512, y: 600, r: 35, kind: 'oak' },
-          { x: 2518, y: 765, r: 38, kind: 'pine' },
-          { x: 2510, y: 930, r: 36, kind: 'oak' },
-          { x: 2518, y: 1095, r: 39, kind: 'pine' },
-          { x: 2512, y: 1265, r: 37, kind: 'oak' },
-          { x: 195, y: 1405, r: 36, kind: 'pine' },
-          { x: 340, y: 1412, r: 38, kind: 'oak' },
-          { x: 495, y: 1404, r: 34, kind: 'pine' },
-          { x: 655, y: 1410, r: 37, kind: 'oak' },
-          { x: 820, y: 1405, r: 35, kind: 'pine' },
-          { x: 985, y: 1412, r: 39, kind: 'oak' },
-          { x: 1155, y: 1408, r: 35, kind: 'pine' },
-          { x: 1330, y: 1412, r: 38, kind: 'oak' },
-          { x: 1510, y: 1406, r: 36, kind: 'pine' },
-          { x: 1690, y: 1412, r: 39, kind: 'oak' },
-          { x: 1875, y: 1406, r: 35, kind: 'pine' },
-          { x: 2060, y: 1412, r: 38, kind: 'oak' },
-          { x: 2245, y: 1406, r: 36, kind: 'pine' },
-          { x: 2435, y: 1410, r: 39, kind: 'oak' },
-          { x: 1025, y: 340, r: 32, kind: 'oak' },
-          { x: 1030, y: 670, r: 34, kind: 'pine' },
-          { x: 1020, y: 1050, r: 33, kind: 'oak' },
-          { x: 165, y: 920, r: 29, kind: 'oak' },
-          { x: 935, y: 1210, r: 31, kind: 'pine' }
-        ];
+        for (const cot of getVillageCottages()) {
+          const cx = cot.x - cot.w * 0.5;
+          const cy = cot.y - cot.h * 0.5;
+          ctx.fillStyle = 'rgba(0, 0, 0, 0.38)';
+          ctx.fillRect(cx + 6, cy + 8, cot.w, cot.h);
 
-        for (let tIdx = 0; tIdx < villageTrees.length; tIdx++) {
-          const tr = villageTrees[tIdx];
-          const canopySway = Math.sin(timeSec * 1.6 + tr.x * 0.015 + tr.y * 0.015) * 2.6;
+          ctx.fillStyle = '#5c3a21';
+          ctx.strokeStyle = '#fbbf24';
+          ctx.lineWidth = 2.4;
+          ctx.fillRect(cx, cy, cot.w, cot.h);
+          ctx.strokeRect(cx, cy, cot.w, cot.h);
 
-          ctx.save();
-          ctx.translate(tr.x, tr.y);
+          ctx.fillStyle = '#7c2d12';
+          ctx.fillRect(cx + 8, cy + 8, cot.w - 16, 36);
 
-          ctx.fillStyle = 'rgba(0, 0, 0, 0.34)';
-          ctx.beginPath();
-          ctx.ellipse(8, tr.r * 0.68, tr.r * 0.95, tr.r * 0.45, 0, 0, Math.PI * 2);
-          ctx.fill();
+          ctx.fillStyle = '#29170c';
+          ctx.fillRect(cot.doorX - 16, cot.doorY + 18, 32, 36);
+          ctx.strokeStyle = '#fbbf24';
+          ctx.lineWidth = 1.8;
+          ctx.strokeRect(cot.doorX - 16, cot.doorY + 18, 32, 36);
 
-          ctx.fillStyle = '#4a2e1b';
-          ctx.strokeStyle = '#29180d';
-          ctx.lineWidth = 1.6;
-          ctx.fillRect(-5, 2, 10, tr.r * 0.65);
-          ctx.strokeRect(-5, 2, 10, tr.r * 0.65);
-
-          if (tr.kind === 'pine') {
-            const tiers = [
-              { yOff: 4, rad: tr.r * 0.95, col: '#143822' },
-              { yOff: -10, rad: tr.r * 0.78, col: '#1b4d2e' },
-              { yOff: -23, rad: tr.r * 0.56, col: '#25663d' }
-            ];
-            for (const tier of tiers) {
-              ctx.fillStyle = tier.col;
-              ctx.beginPath();
-              ctx.arc(canopySway * 0.6, tier.yOff, tier.rad, 0, Math.PI * 2);
-              ctx.fill();
-            }
-          } else {
-            ctx.fillStyle = '#1d4722';
-            ctx.beginPath();
-            ctx.arc(canopySway * 0.5, -4, tr.r * 0.92, 0, Math.PI * 2);
-            ctx.fill();
-
-            ctx.fillStyle = '#2d6a32';
-            ctx.beginPath();
-            ctx.arc(-tr.r * 0.25 + canopySway * 0.7, -10, tr.r * 0.64, 0, Math.PI * 2);
-            ctx.arc(tr.r * 0.28 + canopySway * 0.7, -8, tr.r * 0.6, 0, Math.PI * 2);
-            ctx.fill();
-
-            ctx.fillStyle = '#3f8842';
-            ctx.beginPath();
-            ctx.arc(canopySway, -15, tr.r * 0.48, 0, Math.PI * 2);
-            ctx.fill();
-          }
-
-          ctx.restore();
+          const nearDoor = Math.hypot(state.player.x - cot.doorX, state.player.y - cot.doorY) <= 105;
+          ctx.fillStyle = nearDoor ? '#fbbf24' : '#fde68a';
+          ctx.font = 'bold 11px Inter, sans-serif';
+          ctx.textAlign = 'center';
+          ctx.fillText(nearDoor ? `${cot.name} [E] — Enter` : cot.name, cot.x, cy - 10);
         }
 
-        ctx.fillStyle = '#292524';
-        ctx.strokeStyle = '#fbbf24';
-        ctx.lineWidth = 3;
-        ctx.fillRect(520 - 64, 210, 128, 44);
-        ctx.strokeRect(520 - 64, 210, 128, 44);
-        ctx.fillStyle = '#fde68a';
+        if (hasRebuiltVillageProject('village_lanterns')) {
+          const lanterns = [
+            [430, 420],
+            [610, 420],
+            [430, 820],
+            [610, 820]
+          ];
+          for (const [lx, ly] of lanterns) {
+            const flick = 1 + Math.sin(timeSec * 7.5 + lx) * 0.14;
+            const lGrad = ctx.createRadialGradient(lx, ly - 10, 2, lx, ly - 10, 34 * flick);
+            lGrad.addColorStop(0, 'rgba(254, 249, 195, 0.92)');
+            lGrad.addColorStop(0.5, 'rgba(251, 191, 36, 0.42)');
+            lGrad.addColorStop(1, 'rgba(245, 158, 11, 0)');
+            ctx.fillStyle = lGrad;
+            ctx.beginPath();
+            ctx.arc(lx, ly - 10, 34 * flick, 0, Math.PI * 2);
+            ctx.fill();
+
+            ctx.fillStyle = '#475569';
+            ctx.fillRect(lx - 4, ly - 14, 8, 22);
+            ctx.fillStyle = '#fde047';
+            ctx.beginPath();
+            ctx.arc(lx, ly - 14, 6, 0, Math.PI * 2);
+            ctx.fill();
+          }
+        }
+
+        // Village Rebuild Brazier & Notice Cairn
+        const pGlow = ctx.createRadialGradient(pillar.x, pillar.y, 4, pillar.x, pillar.y, 44);
+        pGlow.addColorStop(0, 'rgba(251, 191, 36, 0.55)');
+        pGlow.addColorStop(1, 'rgba(251, 191, 36, 0)');
+        ctx.fillStyle = pGlow;
+        ctx.beginPath();
+        ctx.arc(pillar.x, pillar.y, 44, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.fillStyle = '#334155';
+        ctx.strokeStyle = nearPillar ? '#67e8f9' : '#fbbf24';
+        ctx.lineWidth = 2.5;
+        ctx.beginPath();
+        ctx.arc(pillar.x, pillar.y, pillar.radius * 0.72, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.stroke();
+
+        ctx.fillStyle = nearPillar ? '#67e8f9' : '#fde68a';
         ctx.font = 'bold 12px Inter, sans-serif';
         ctx.textAlign = 'center';
-        ctx.fillText('KEEP GATE [E] — High Bastion Keep', 520, 198);
+        ctx.fillText(
+          nearPillar
+            ? `REBUILD VILLAGE [E] (${getVillageRebuiltCount()}/${VILLAGE_REBUILD_PROJECTS.length})`
+            : `REBUILD VILLAGE (${getVillageRebuiltCount()}/${VILLAGE_REBUILD_PROJECTS.length})`,
+          pillar.x,
+          pillar.y - 30
+        );
       }
 
       if (state.realmIndex === -5) {
@@ -7750,38 +7546,149 @@
         ctx.restore();
       }
 
+      if (isTopRightTerminalAvailable()) {
+        const topRightTerm = getTopRightTerminal();
+        const nearTopRightTerm = Math.hypot(state.player.x - topRightTerm.x, state.player.y - topRightTerm.y) <= 135;
+        const termPulse = 1 + Math.sin(timeSec * 4.2) * 0.1;
+
+        ctx.save();
+        ctx.translate(topRightTerm.x, topRightTerm.y);
+
+        ctx.fillStyle = 'rgba(0, 0, 0, 0.48)';
+        ctx.beginPath();
+        ctx.ellipse(4, 24, 28, 11, 0, 0, Math.PI * 2);
+        ctx.fill();
+
+        const termGlow = ctx.createRadialGradient(0, 0, 4, 0, 0, 56 * termPulse);
+        termGlow.addColorStop(0, 'rgba(103, 232, 249, 0.5)');
+        termGlow.addColorStop(0.55, 'rgba(251, 191, 36, 0.24)');
+        termGlow.addColorStop(1, 'rgba(251, 191, 36, 0)');
+        ctx.fillStyle = termGlow;
+        ctx.beginPath();
+        ctx.arc(0, 0, 56 * termPulse, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.fillStyle = '#1e293b';
+        ctx.strokeStyle = nearTopRightTerm ? '#67e8f9' : '#fbbf24';
+        ctx.lineWidth = 2.6;
+        ctx.beginPath();
+        ctx.roundRect(-20, -24, 40, 48, 8);
+        ctx.fill();
+        ctx.stroke();
+
+        ctx.fillStyle = '#0f172a';
+        ctx.fillRect(-13, -17, 26, 18);
+
+        ctx.fillStyle = nearTopRightTerm ? '#67e8f9' : '#fbbf24';
+        ctx.beginPath();
+        ctx.moveTo(0, -14);
+        ctx.lineTo(7, -8);
+        ctx.lineTo(0, -2);
+        ctx.lineTo(-7, -8);
+        ctx.closePath();
+        ctx.fill();
+
+        ctx.fillStyle = '#94a3b8';
+        for (let row = 0; row < 2; row++) {
+          for (let col = -1; col <= 1; col++) {
+            ctx.fillRect(col * 7 - 2, 6 + row * 6, 4, 3);
+          }
+        }
+
+        ctx.fillStyle = '#090d16';
+        ctx.font = 'bold 12px Inter, sans-serif';
+        ctx.textAlign = 'center';
+        const terminalStatusText = state.topRightTerminalUnlocked
+          ? (nearTopRightTerm ? 'WAYSTONE TERMINAL [E] — Open' : 'WAYSTONE TERMINAL')
+          : (nearTopRightTerm ? 'WAYSTONE TERMINAL [E] — Passcode Required' : 'WAYSTONE TERMINAL [LOCKED]');
+        ctx.fillText(terminalStatusText, 1, -33);
+        ctx.fillStyle = nearTopRightTerm ? '#67e8f9' : '#fde68a';
+        ctx.fillText(terminalStatusText, 0, -34);
+        ctx.restore();
+      }
+
+      if (state.realmIndex === -4) {
+        // Real dynamic torchlight & darkness mask in High Bastion Dungeon
+        const darkCanvas = document.createElement('canvas');
+        darkCanvas.width = DUNGEON_WORLD_WIDTH;
+        darkCanvas.height = DUNGEON_WORLD_HEIGHT;
+        const dCtx = darkCanvas.getContext('2d');
+
+        // Ambient dungeon shadow blanket
+        dCtx.fillStyle = 'rgba(4, 6, 12, 0.86)';
+        dCtx.fillRect(0, 0, DUNGEON_WORLD_WIDTH, DUNGEON_WORLD_HEIGHT);
+
+        dCtx.globalCompositeOperation = 'destination-out';
+
+        const carveLight = (lx, ly, radius, coreAlpha = 1, midAlpha = 0.65) => {
+          const grad = dCtx.createRadialGradient(lx, ly, radius * 0.08, lx, ly, radius);
+          grad.addColorStop(0, `rgba(0, 0, 0, ${coreAlpha})`);
+          grad.addColorStop(0.55, `rgba(0, 0, 0, ${midAlpha})`);
+          grad.addColorStop(1, 'rgba(0, 0, 0, 0)');
+          dCtx.fillStyle = grad;
+          dCtx.beginPath();
+          dCtx.arc(lx, ly, radius, 0, Math.PI * 2);
+          dCtx.fill();
+        };
+
+        // Wall torches emitting large overlapping pools of light across the dungeon
+        for (let px = 420; px <= 1820; px += 460) {
+          const flick = 1 + Math.sin(timeSec * 8.5 + px) * 0.08;
+          carveLight(px, 130, 390 * flick, 1, 0.72);
+          // Lower corridor wall sconce light
+          carveLight(px, DUNGEON_WORLD_HEIGHT - 120, 340 * flick, 0.95, 0.62);
+        }
+
+        // Ascent stairs torchlight
+        const upStairs = getDungeonAscentStairs();
+        carveLight(upStairs.x + upStairs.w * 0.5, upStairs.y + upStairs.h * 0.5, 240, 0.9, 0.55);
+
+        // Cell lever & Waystone Terminal ambient glow
+        const lever = getDungeonLever();
+        carveLight(lever.x, lever.y, 170, 0.82, 0.45);
+        if (isTopRightTerminalAvailable()) {
+          const term = getTopRightTerminal();
+          carveLight(term.x, term.y, 210, 0.88, 0.5);
+        }
+
+        // Subtle close-range visibility around the player
+        carveLight(state.player.x, state.player.y, 135, 0.55, 0.25);
+
+        ctx.drawImage(darkCanvas, 0, 0);
+
+        // Warm additive purple light spill from each torch onto the stone floor
+        ctx.save();
+        ctx.globalCompositeOperation = 'lighter';
+        for (let px = 420; px <= 1820; px += 460) {
+          const flick = 1 + Math.sin(timeSec * 8.5 + px) * 0.12;
+          const warmFloor = ctx.createRadialGradient(px, 145, 10, px, 165, 310 * flick);
+          warmFloor.addColorStop(0, 'rgba(192, 132, 252, 0.28)');
+          warmFloor.addColorStop(0.45, 'rgba(147, 51, 234, 0.14)');
+          warmFloor.addColorStop(1, 'rgba(107, 33, 168, 0)');
+          ctx.fillStyle = warmFloor;
+          ctx.beginPath();
+          ctx.arc(px, 165, 310 * flick, 0, Math.PI * 2);
+          ctx.fill();
+
+          // Draw lower wall sconce purple flame & glow
+          const lowY = DUNGEON_WORLD_HEIGHT - 44;
+          const lowGlow = ctx.createRadialGradient(px, lowY, 3, px, lowY - 24, 240 * flick);
+          lowGlow.addColorStop(0, 'rgba(243, 232, 255, 0.95)');
+          lowGlow.addColorStop(0.18, 'rgba(192, 132, 252, 0.45)');
+          lowGlow.addColorStop(0.55, 'rgba(147, 51, 234, 0.18)');
+          lowGlow.addColorStop(1, 'rgba(107, 33, 168, 0)');
+          ctx.fillStyle = lowGlow;
+          ctx.beginPath();
+          ctx.arc(px, lowY - 24, 240 * flick, 0, Math.PI * 2);
+          ctx.fill();
+        }
+        ctx.restore();
+      }
+
       ctx.restore();
 
       if (state.realmIndex === -3) {
-        const cycle = getVillageDaylightInfo();
-        if (cycle.darkness > 0.04 || cycle.duskFactor > 0.08) {
-          ctx.save();
-          const tintGrad = ctx.createLinearGradient(0, 0, 0, h);
-          if (cycle.duskFactor > 0.25 && cycle.darkness < 0.72) {
-            tintGrad.addColorStop(0, `rgba(28, 18, 56, ${cycle.darkness * 0.42})`);
-            tintGrad.addColorStop(1, `rgba(180, 83, 9, ${cycle.duskFactor * 0.24})`);
-          } else {
-            tintGrad.addColorStop(0, `rgba(7, 13, 32, ${cycle.darkness * 0.56})`);
-            tintGrad.addColorStop(1, `rgba(15, 23, 42, ${cycle.darkness * 0.48})`);
-          }
-          ctx.fillStyle = tintGrad;
-          ctx.fillRect(0, 0, w, h);
-
-          if (cycle.darkness > 0.35) {
-            const starAlpha = Math.min(0.85, (cycle.darkness - 0.35) * 1.4);
-            for (let st = 0; st < 28; st++) {
-              const sx = ((st * 197 + 73) % Math.max(200, w));
-              const sy = ((st * 131 + 29) % Math.max(120, Math.floor(h * 0.45)));
-              const twinkle = 0.65 + 0.35 * Math.sin(timeSec * 2.5 + st);
-              ctx.fillStyle = `rgba(254, 249, 195, ${starAlpha * twinkle})`;
-              ctx.beginPath();
-              ctx.arc(sx, sy, st % 4 === 0 ? 1.8 : 1.2, 0, Math.PI * 2);
-              ctx.fill();
-            }
-          }
-
-          ctx.restore();
-        }
+        // Bastion Village kept clear without day/night overlays
       }
     }
 
@@ -7815,6 +7722,8 @@
     document.getElementById('cancelWestGateBtn')?.addEventListener('click', closeWestGateModal);
     document.getElementById('confirmVillageGateBtn')?.addEventListener('click', confirmTravelThroughVillageGate);
     document.getElementById('cancelVillageGateBtn')?.addEventListener('click', closeVillageGateModal);
+    document.getElementById('confirmDungeonGateBtn')?.addEventListener('click', confirmTravelThroughDungeonGate);
+    document.getElementById('cancelDungeonGateBtn')?.addEventListener('click', closeDungeonGateModal);
     document.getElementById('respawnKeepBtn')?.addEventListener('click', respawnAtHighBastionKeep);
     document.getElementById('deathTitleBtn')?.addEventListener('click', showMainScreen);
     document.getElementById('titleControlsBtn')?.addEventListener('click', () => {
@@ -7835,6 +7744,7 @@
     });
     document.getElementById('openArsenalBtn')?.addEventListener('click', () => toggleArsenal(true));
     document.getElementById('closeArsenalBtn')?.addEventListener('click', () => toggleArsenal(false));
+    document.getElementById('closeVillageRebuildBtn')?.addEventListener('click', closeVillageRebuildModal);
     document.getElementById('closeTerminalPasswordBtn')?.addEventListener('click', closeTerminalPasswordModal);
     document.getElementById('cancelTerminalPasswordBtn')?.addEventListener('click', closeTerminalPasswordModal);
     terminalPasswordForm?.addEventListener('submit', (e) => {
@@ -7888,6 +7798,14 @@
         }
       }
       if (e.button === 0 && state.realmIndex === -3) {
+        const pillar = getVillageRebuildPillar();
+        if (
+          Math.hypot(mx - pillar.x, my - pillar.y) <= 44 &&
+          Math.hypot(state.player.x - pillar.x, state.player.y - pillar.y) <= 130
+        ) {
+          openVillageRebuildModal();
+          return;
+        }
         const clickedCottage = getVillageCottages().find(
           (cot) =>
             Math.hypot(mx - cot.doorX, my - cot.doorY) <= 44 &&
@@ -7910,7 +7828,21 @@
         const scx = downStairs.x + downStairs.w * 0.5;
         const scy = downStairs.y + downStairs.h * 0.5;
         if (Math.hypot(mx - scx, my - scy) <= 95 && Math.hypot(state.player.x - scx, state.player.y - scy) <= 145) {
-          enterBastionDungeon();
+          openDungeonGateModal();
+          return;
+        }
+      }
+      if (e.button === 0 && state.realmIndex === -4) {
+        const lever = getDungeonLever();
+        if (Math.hypot(mx - lever.x, my - lever.y) <= 52 && Math.hypot(state.player.x - lever.x, state.player.y - lever.y) <= 130) {
+          pullDungeonLever();
+          return;
+        }
+        const upStairs = getDungeonAscentStairs();
+        const ucx = upStairs.x + upStairs.w * 0.5;
+        const ucy = upStairs.y + upStairs.h * 0.5;
+        if (Math.hypot(mx - ucx, my - ucy) <= 95 && Math.hypot(state.player.x - ucx, state.player.y - ucy) <= 145) {
+          openDungeonGateModal();
           return;
         }
       }
@@ -7996,6 +7928,10 @@
           closeVillageGateModal();
           return;
         }
+        if (!dungeonGateModal?.classList.contains('hidden')) {
+          closeDungeonGateModal();
+          return;
+        }
         if (!terminalPasswordModal?.classList.contains('hidden')) {
           closeTerminalPasswordModal();
           return;
@@ -8038,7 +7974,7 @@
           const scx = downStairs.x + downStairs.w * 0.5;
           const scy = downStairs.y + downStairs.h * 0.5;
           if (Math.hypot(state.player.x - scx, state.player.y - scy) <= 135) {
-            enterBastionDungeon();
+            openDungeonGateModal();
             return;
           }
           const southGate = getKnightKeepCarpetSouthGate();
@@ -8062,11 +7998,16 @@
           const ucx = upStairs.x + upStairs.w * 0.5;
           const ucy = upStairs.y + upStairs.h * 0.5;
           if (Math.hypot(state.player.x - ucx, state.player.y - ucy) <= 135) {
-            ascendFromBastionDungeon();
+            openDungeonGateModal();
             return;
           }
         }
         if (state.realmIndex === -3) {
+          const pillar = getVillageRebuildPillar();
+          if (Math.hypot(state.player.x - pillar.x, state.player.y - pillar.y) <= 125) {
+            openVillageRebuildModal();
+            return;
+          }
           const nearbyCottage = getNearbyVillageCottage(92);
           if (nearbyCottage) {
             enterVillageCottage(nearbyCottage);
